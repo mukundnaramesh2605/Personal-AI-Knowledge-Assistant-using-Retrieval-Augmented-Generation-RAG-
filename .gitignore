@@ -34,3 +34,6 @@ __pycache__/golden_test.cpython-312-pytest-9.2.0.pyc
 __pycache__/golden_test.cpython-312.pyc
 __pycache__/*.pyc
 tests/__pycache__/*
+__pycache__/golden_test.cpython-312-pytest-9.2.0.pyc
+__pycache__/golden_test.cpython-312-pytest-9.2.0.pyc
+tests/__pycache__/*.pyc

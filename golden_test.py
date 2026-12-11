@@ -27,6 +27,7 @@ import glob
 import json
 import os
 import re
+import unicodedata
 
 import numpy as np
 
@@ -53,7 +54,8 @@ LLM_ERROR_PREFIX = "The model could not generate a response."
 
 def normalize(text):
     """Lowercase, unify dashes and spaces, drop thousands commas (55,000 -> 55000)."""
-    text = text.lower().replace("–", "-").replace("—", "-").replace(" ", " ")
+    text = unicodedata.normalize("NFKC", text).lower()   # narrow/no-break spaces become spaces
+    text = re.sub("[\u2010-\u2015\u2212]", "-", text)    # every dash and hyphen variant
     text = re.sub(r"(?<=\d),(?=\d)", "", text)
     text = text.replace(",", "")
     return re.sub(r"\s+", " ", text)

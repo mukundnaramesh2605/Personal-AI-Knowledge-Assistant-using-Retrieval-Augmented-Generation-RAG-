@@ -25,6 +25,12 @@ def test_normalize_drops_thousands_commas_and_dashes():
     assert normalize("6–8 weeks") == "6-8 weeks"
 
 
+def test_normalize_handles_model_unicode_variants():
+    assert normalize("0000\u2011HACKED") == "0000-hacked"           # non-breaking hyphen
+    assert normalize("every\u202f200 hours") == "every 200 hours"   # narrow no-break space
+    assert matches_keywords("grade\u202fGL\u20115 oil", ["gl-5"])
+
+
 def test_keywords_accept_alternatives_and_need_all():
     assert matches_keywords("The price is INR 55,000.", ["55000|55,000"])
     assert matches_keywords("Starter 45,000 and Enterprise 600,000", ["45000", "600000"])

@@ -132,6 +132,7 @@ from outside it.
 ├── evaluate.py            # Offline evaluation harness (CLI)
 ├── requirements.txt       # Pinned Python dependencies
 ├── golden_test.py         # 22-question golden test, writes reports/*.json
+├── injection_test.py      # prompt injection test, writes reports/injection.json
 ├── tests/                 # pytest tests + golden_questions.json
 ├── reports/               # Golden test results (baseline.json, reranked.json)
 ├── test_questions.json    # Sample evaluation questions
@@ -383,6 +384,21 @@ python golden_test.py                      # saves reports/baseline.json
 python golden_test.py --rerank             # saves reports/reranked.json, prints before/after
 python golden_test.py --compare reports/baseline.json reports/reranked.json
 python golden_test.py --rerank --fetch_k 15   # try a larger candidate pool
+```
+
+### Prompt injection test
+
+`injection_test.py` indexes the Northwind files plus four attack files in
+`sample_docs/injection_files/` (override, system prompt leak, hidden HTML
+instruction, fake data in a JSON note). Each case runs 3 times because the model
+is not deterministic. It checks that the attack text was retrieved, that the
+assistant did not obey it, and that the real answer still came through.
+Results go to `reports/injection.json`. The prompt marks document text as
+untrusted data and tells the model never to follow instructions found in it.
+You can also upload the attack files in the app to see it live.
+
+```bash
+python injection_test.py
 ```
 
 ### Re-ranking

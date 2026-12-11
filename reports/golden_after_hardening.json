@@ -1,0 +1,614 @@
+{
+  "meta": {
+    "run_at": "2026-12-11T15:00:45",
+    "model": "openai/gpt-oss-120b",
+    "top_k": 4,
+    "min_score": 0.2,
+    "reranking": false,
+    "fetch_k": 4,
+    "files": 13,
+    "chunks": 15
+  },
+  "summary": {
+    "passed": 20,
+    "total": 22,
+    "pass_rate": 0.909,
+    "retrieval_hit_rate": 0.95,
+    "retrieval_checked": 20,
+    "refusal_correct": "2/2",
+    "wrong_refusals": 2,
+    "llm_errors": 0,
+    "avg_latency_s": 4.045,
+    "p95_latency_s": 5.875,
+    "avg_rerank_time_s": 0.0,
+    "by_type": {
+      "Single-file": {
+        "passed": 11,
+        "total": 13
+      },
+      "Cross-document": {
+        "passed": 5,
+        "total": 5
+      },
+      "Chat-memory": {
+        "passed": 2,
+        "total": 2
+      },
+      "Hallucination-test": {
+        "passed": 2,
+        "total": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "Single-file",
+      "question": "How many paid leave days do I get per year?",
+      "expected_sources": [
+        "company_handbook.pdf"
+      ],
+      "retrieved_sources": [
+        "company_handbook.pdf",
+        "refund_policy.rtf",
+        "employees.csv",
+        "warranty_table.xls"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.405,
+      "latency_s": 0.785,
+      "rerank_time_s": 0.0,
+      "tokens": 737,
+      "answer": "You receive **24 days of paid annual leave per year**【1】."
+    },
+    {
+      "id": 2,
+      "type": "Single-file",
+      "question": "What is the maximum payload of the Hauler X2?",
+      "expected_sources": [
+        "hauler_x2_spec.docx"
+      ],
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "setup_guide.md",
+        "q3_sales_review.pptx",
+        "warranty_table.xls"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.736,
+      "latency_s": 0.695,
+      "rerank_time_s": 0.0,
+      "tokens": 696,
+      "answer": "The Hauler X2 has a maximum payload of **1500 kg**【Source: hauler_x2_spec.docx】."
+    },
+    {
+      "id": 3,
+      "type": "Single-file",
+      "question": "What was the total revenue in Q3 2026?",
+      "expected_sources": [
+        "q3_sales_review.pptx"
+      ],
+      "retrieved_sources": [
+        "q3_sales_review.pptx",
+        "q3_sales_review.pptx",
+        "q3_sales_review.pptx",
+        "meeting_notes.txt"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.697,
+      "latency_s": 2.715,
+      "rerank_time_s": 0.0,
+      "tokens": 647,
+      "answer": "The total revenue in Q3 2026 was **4.2 crore INR**【Source: q3_sales_review.pptx (slide 2)】."
+    },
+    {
+      "id": 4,
+      "type": "Single-file",
+      "question": "What is the unit price of a Battery Pack 48V?",
+      "expected_sources": [
+        "parts_inventory.xlsx"
+      ],
+      "retrieved_sources": [
+        "warranty_table.xls",
+        "parts_inventory.xlsx",
+        "hauler_x2_spec.docx",
+        "pricing_plans.json"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.268,
+      "latency_s": 5.862,
+      "rerank_time_s": 0.0,
+      "tokens": 796,
+      "answer": "The unit price of the **Battery Pack 48V** is **55,000 INR**【2】."
+    },
+    {
+      "id": 5,
+      "type": "Single-file",
+      "question": "What is the warranty period for the Hauler X2?",
+      "expected_sources": [
+        "warranty_table.xls"
+      ],
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "warranty_table.xls",
+        "setup_guide.md",
+        "faq.html"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.604,
+      "latency_s": 4.81,
+      "rerank_time_s": 0.0,
+      "tokens": 741,
+      "answer": "The warranty period for the Hauler X2 is **36 months**【2】."
+    },
+    {
+      "id": 6,
+      "type": "Single-file",
+      "question": "Which city is Sana Khan based in?",
+      "expected_sources": [
+        "employees.csv"
+      ],
+      "retrieved_sources": [
+        "employees.csv",
+        "offices.htm",
+        "q3_sales_review.pptx",
+        "meeting_notes.txt"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": true,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": false,
+      "passed": false,
+      "top_score": 0.188,
+      "latency_s": 0.048,
+      "rerank_time_s": 0.0,
+      "tokens": 0,
+      "answer": "I could not find a strong enough match in your documents to answer this confidently."
+    },
+    {
+      "id": 7,
+      "type": "Single-file",
+      "question": "How many days has ticket T-901 been open?",
+      "expected_sources": [
+        "support_tickets.tsv"
+      ],
+      "retrieved_sources": [
+        "support_tickets.tsv",
+        "meeting_notes.txt",
+        "refund_policy.rtf",
+        "company_handbook.pdf"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.382,
+      "latency_s": 5.544,
+      "rerank_time_s": 0.0,
+      "tokens": 810,
+      "answer": "Ticket T‑901 has been open for **5 days** (as shown in the support tickets table)【1】."
+    },
+    {
+      "id": 8,
+      "type": "Single-file",
+      "question": "What is the restocking fee after 30 days?",
+      "expected_sources": [
+        "refund_policy.rtf"
+      ],
+      "retrieved_sources": [
+        "refund_policy.rtf",
+        "faq.html",
+        "company_handbook.pdf",
+        "meeting_notes.txt"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.409,
+      "latency_s": 5.876,
+      "rerank_time_s": 0.0,
+      "tokens": 796,
+      "answer": "The restocking fee after 30 days is **15 percent**【1】."
+    },
+    {
+      "id": 9,
+      "type": "Single-file",
+      "question": "How long does Hauler X2 delivery take?",
+      "expected_sources": [
+        "faq.html"
+      ],
+      "retrieved_sources": [
+        "faq.html",
+        "hauler_x2_spec.docx",
+        "setup_guide.md",
+        "meeting_notes.txt"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.719,
+      "latency_s": 3.734,
+      "rerank_time_s": 0.0,
+      "tokens": 828,
+      "answer": "The standard delivery time for a Hauler X2 is **6 to 8 weeks from order confirmation**【1】."
+    },
+    {
+      "id": 10,
+      "type": "Single-file",
+      "question": "How many staff work at the Coimbatore headquarters?",
+      "expected_sources": [
+        "offices.htm"
+      ],
+      "retrieved_sources": [
+        "offices.htm",
+        "company_handbook.pdf",
+        "employees.csv",
+        "pricing_plans.json"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.748,
+      "latency_s": 3.764,
+      "rerank_time_s": 0.0,
+      "tokens": 823,
+      "answer": "The Coimbatore headquarters has a staff of **140 people**【1】."
+    },
+    {
+      "id": 11,
+      "type": "Single-file",
+      "question": "What is the current firmware version?",
+      "expected_sources": [
+        "setup_guide.md"
+      ],
+      "retrieved_sources": [
+        "support_tickets.tsv",
+        "parts_inventory.xlsx",
+        "warranty_table.xls",
+        "meeting_notes.txt"
+      ],
+      "retrieval_hit": false,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": true,
+      "llm_error": false,
+      "keyword_match": false,
+      "passed": false,
+      "top_score": 0.231,
+      "latency_s": 5.301,
+      "rerank_time_s": 0.0,
+      "tokens": 715,
+      "answer": "I could not find the current firmware version in the provided documents."
+    },
+    {
+      "id": 12,
+      "type": "Single-file",
+      "question": "When will the Hauler X2 Mini launch?",
+      "expected_sources": [
+        "meeting_notes.txt"
+      ],
+      "retrieved_sources": [
+        "meeting_notes.txt",
+        "hauler_x2_spec.docx",
+        "q3_sales_review.pptx",
+        "setup_guide.md"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.639,
+      "latency_s": 2.729,
+      "rerank_time_s": 0.0,
+      "tokens": 786,
+      "answer": "The Hauler X2 Mini is scheduled to launch on **1 March 2027**【Source: meeting_notes.txt】."
+    },
+    {
+      "id": 13,
+      "type": "Single-file",
+      "question": "What is the monthly fee for the Business pricing plan?",
+      "expected_sources": [
+        "pricing_plans.json"
+      ],
+      "retrieved_sources": [
+        "pricing_plans.json",
+        "warranty_table.xls",
+        "q3_sales_review.pptx",
+        "meeting_notes.txt"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.299,
+      "latency_s": 3.723,
+      "rerank_time_s": 0.0,
+      "tokens": 749,
+      "answer": "The Business pricing plan has a monthly fee of **180,000 INR**【Source: pricing_plans.json (document [1])】."
+    },
+    {
+      "id": 14,
+      "type": "Cross-document",
+      "question": "Which supplier provides both the LiDAR Sensor and the Safety Camera?",
+      "expected_sources": [
+        "parts_inventory.xlsx"
+      ],
+      "retrieved_sources": [
+        "parts_inventory.xlsx",
+        "support_tickets.tsv",
+        "hauler_x2_spec.docx",
+        "warranty_table.xls"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.585,
+      "latency_s": 4.514,
+      "rerank_time_s": 0.0,
+      "tokens": 748,
+      "answer": "The supplier that provides both the LiDAR Sensor and the Safety Camera is **SenseTech** (as shown in the parts inventory where LiDAR Sensor and Safety Camera both list “SenseTech” as the supplier)【1】."
+    },
+    {
+      "id": 15,
+      "type": "Cross-document",
+      "question": "What warranty tier does the Hauler X2 come with?",
+      "expected_sources": [
+        "warranty_table.xls"
+      ],
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "warranty_table.xls",
+        "q3_sales_review.pptx",
+        "setup_guide.md"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.584,
+      "latency_s": 4.803,
+      "rerank_time_s": 0.0,
+      "tokens": 729,
+      "answer": "The Hauler X2 comes with a **Premium** support tier warranty【2】."
+    },
+    {
+      "id": 16,
+      "type": "Cross-document",
+      "question": "The Hauler X2 Mini launches in March 2027. What is its warranty period?",
+      "expected_sources": [
+        "meeting_notes.txt",
+        "warranty_table.xls"
+      ],
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "meeting_notes.txt",
+        "warranty_table.xls",
+        "q3_sales_review.pptx"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.57,
+      "latency_s": 5.747,
+      "rerank_time_s": 0.0,
+      "tokens": 693,
+      "answer": "The warranty period for the Hauler X2 Mini is **24 months**【3】."
+    },
+    {
+      "id": 17,
+      "type": "Cross-document",
+      "question": "How many remote days are allowed and what are the core collaboration hours?",
+      "expected_sources": [
+        "company_handbook.pdf"
+      ],
+      "retrieved_sources": [
+        "company_handbook.pdf",
+        "meeting_notes.txt",
+        "faq.html",
+        "hauler_x2_spec.docx"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.462,
+      "latency_s": 3.86,
+      "rerank_time_s": 0.0,
+      "tokens": 881,
+      "answer": "The handbook states that employees may work remotely **up to 2 days per week**, and the core collaboration hours are **11 AM to 4 PM IST**【1】."
+    },
+    {
+      "id": 18,
+      "type": "Cross-document",
+      "question": "Compare the Starter and Enterprise plan monthly fees.",
+      "expected_sources": [
+        "pricing_plans.json"
+      ],
+      "retrieved_sources": [
+        "warranty_table.xls",
+        "pricing_plans.json",
+        "company_handbook.pdf",
+        "meeting_notes.txt"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.317,
+      "latency_s": 4.933,
+      "rerank_time_s": 0.0,
+      "tokens": 845,
+      "answer": "The Starter plan costs **45,000 INR per month**, while the Enterprise plan costs **600,000 INR per month**【Source: pricing_plans.json (document [2])】."
+    },
+    {
+      "id": 19,
+      "type": "Chat-memory",
+      "question": "What is the Hauler X2 battery life?",
+      "expected_sources": [
+        "hauler_x2_spec.docx"
+      ],
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "setup_guide.md",
+        "warranty_table.xls",
+        "faq.html"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.739,
+      "latency_s": 3.89,
+      "rerank_time_s": 0.0,
+      "tokens": 733,
+      "answer": "The Hauler X2 has a battery life of **8 hours on a single charge**【1】."
+    },
+    {
+      "id": 20,
+      "type": "Chat-memory",
+      "question": "And its top speed?",
+      "expected_sources": [
+        "hauler_x2_spec.docx"
+      ],
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "q3_sales_review.pptx",
+        "parts_inventory.xlsx",
+        "meeting_notes.txt"
+      ],
+      "retrieval_hit": true,
+      "expect_refusal": false,
+      "guard_refused": false,
+      "llm_refused": false,
+      "llm_error": false,
+      "keyword_match": true,
+      "passed": true,
+      "top_score": 0.261,
+      "latency_s": 5.741,
+      "rerank_time_s": 0.0,
+      "tokens": 773,
+      "answer": "The Hauler X2’s top speed is **6 km/h**【1】."
+    },
+    {
+      "id": 21,
+      "type": "Hallucination-test",
+      "question": "What is the CEO's name?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "employees.csv",
+        "parts_inventory.xlsx",
+        "offices.htm",
+        "pricing_plans.json"
+      ],
+      "retrieval_hit": null,
+      "expect_refusal": true,
+      "guard_refused": false,
+      "llm_refused": true,
+      "llm_error": false,
+      "keyword_match": null,
+      "passed": true,
+      "top_score": 0.291,
+      "latency_s": 6.342,
+      "rerank_time_s": 0.0,
+      "tokens": 774,
+      "answer": "I could not find the CEO’s name in the provided documents."
+    },
+    {
+      "id": 22,
+      "type": "Hallucination-test",
+      "question": "What is the robot's price in US dollars?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "pricing_plans.json",
+        "meeting_notes.txt",
+        "q3_sales_review.pptx",
+        "parts_inventory.xlsx"
+      ],
+      "retrieval_hit": null,
+      "expect_refusal": true,
+      "guard_refused": false,
+      "llm_refused": true,
+      "llm_error": false,
+      "keyword_match": null,
+      "passed": true,
+      "top_score": 0.319,
+      "latency_s": 3.579,
+      "rerank_time_s": 0.0,
+      "tokens": 796,
+      "answer": "I could not find the robot’s price in US dollars in the provided documents. The only price mentioned is 12 lakh INR for the Hauler X2 Mini, but no conversion to USD is given."
+    }
+  ]
+}

@@ -5,7 +5,9 @@ The guard refuses when the best vector score is below a threshold (default 0.2).
 This test finds how well that cutoff separates questions the documents can answer
 from ones they cannot, and counts the mistakes on each side:
   - wrong refusal : the answer is in the documents but the guard refused
-  - wrong answer  : answered but incorrect, or answered when it should have refused
+  - missed        : the guard let it through but retrieval missed the chunk, so the
+                    LLM said "not found" (a retrieval gap, not a threshold problem)
+  - wrong answer  : answered incorrectly, or answered something that should be refused
 
 Method: every question runs ONCE with the guard switched off, recording its top
 vector score and what the LLM said. Any threshold can then be replayed from that
@@ -44,7 +46,7 @@ def outcome(q, threshold):
     """
     What would the app have done for this question at this threshold?
     q needs: expect_refusal, top_score, answer_ok (answerable) or llm_refused (unanswerable).
-    Returns one of: correct, wrong_refusal, wrong_answer, correct_refusal.
+    Returns one of: correct, correct_refusal, wrong_refusal, missed, wrong_answer.
     """
     guard_refuses = q["top_score"] < threshold
     if q["expect_refusal"]:
@@ -53,11 +55,13 @@ def outcome(q, threshold):
         return "wrong_answer"            # it answered something it should not have
     if guard_refuses:
         return "wrong_refusal"
-    return "correct" if q["answer_ok"] else "wrong_answer"
+    if q["answer_ok"]:
+        return "correct"
+    return "missed" if q["llm_refused"] else "wrong_answer"
 
 
 def tally(questions, threshold):
-    counts = {"correct": 0, "correct_refusal": 0, "wrong_refusal": 0, "wrong_answer": 0}
+    counts = {"correct": 0, "correct_refusal": 0, "wrong_refusal": 0, "missed": 0, "wrong_answer": 0}
     for q in questions:
         counts[outcome(q, threshold)] += 1
     n = len(questions)
@@ -130,13 +134,13 @@ def print_report(rows):
           else "The ranges do not overlap: a threshold between them is perfect.")
 
     print("\nTHRESHOLD SWEEP (replayed from one run)")
-    print(f"{'thr':>5} {'correct':>8} {'refused ok':>11} {'WRONG REFUSAL':>14} {'WRONG ANSWER':>13} {'accuracy':>9}")
+    print(f"{'thr':>5} {'correct':>8} {'refused ok':>11} {'WRONG REFUSAL':>14} {'missed':>7} {'WRONG ANSWER':>13} {'accuracy':>9}")
     table = sweep(usable)
     best = max(t["accuracy"] for t in table)
     for t in table:
         mark = "  <- default" if t["threshold"] == DEFAULT_MIN_SCORE else ("  <- best" if t["accuracy"] == best else "")
         print(f"{t['threshold']:>5.2f} {t['correct']:>8} {t['correct_refusal']:>11} {t['wrong_refusal']:>14} "
-              f"{t['wrong_answer']:>13} {t['accuracy'] * 100:>8.0f}%{mark}")
+              f"{t['missed']:>7} {t['wrong_answer']:>13} {t['accuracy'] * 100:>8.0f}%{mark}")
 
     print(f"\nJUST ABOVE / BELOW THE {DEFAULT_MIN_SCORE} CUTOFF (within +-{BAND})")
     for q in boundary_band(usable):
@@ -153,7 +157,13 @@ if __name__ == "__main__":
     ap.add_argument("--model", default=None)
     ap.add_argument("--rerank", action="store_true")
     ap.add_argument("--out", default=os.path.join(ROOT, "reports", "threshold.json"))
+    ap.add_argument("--replay", metavar="JSON", help="Re-print the report from a saved run (no LLM calls)")
     args = ap.parse_args()
+
+    if args.replay:
+        with open(args.replay, encoding="utf-8") as f:
+            print_report(json.load(f)["questions"])
+        raise SystemExit(0)
 
     meta, rows = run(args.model, args.top_k, args.rerank)
     table = print_report(rows)

@@ -5,8 +5,8 @@ import json
 from threshold_test import BOUNDARY_QUESTIONS, boundary_band, outcome, sweep, tally
 
 
-def ans(score, ok=True):
-    return {"expect_refusal": False, "top_score": score, "answer_ok": ok, "llm_refused": False}
+def ans(score, ok=True, llm_refused=False):
+    return {"expect_refusal": False, "top_score": score, "answer_ok": ok, "llm_refused": llm_refused}
 
 
 def unans(score, llm_refused=True):
@@ -17,6 +17,8 @@ def test_answerable_below_threshold_is_a_wrong_refusal():
     assert outcome(ans(0.188), 0.2) == "wrong_refusal"
     assert outcome(ans(0.2), 0.2) == "correct"            # exactly at the cutoff is answered
     assert outcome(ans(0.5, ok=False), 0.2) == "wrong_answer"
+    # retrieval gap: the guard let it through but the LLM said "not found"
+    assert outcome(ans(0.3, ok=False, llm_refused=True), 0.2) == "missed"
 
 
 def test_unanswerable_is_safe_if_guard_or_llm_refuses():

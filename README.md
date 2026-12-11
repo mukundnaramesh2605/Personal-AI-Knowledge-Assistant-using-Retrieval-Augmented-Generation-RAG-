@@ -133,6 +133,7 @@ from outside it.
 ├── requirements.txt       # Pinned Python dependencies
 ├── golden_test.py         # 22-question golden test, writes reports/*.json
 ├── injection_test.py      # prompt injection test, writes reports/injection.json
+├── threshold_test.py      # confidence threshold sweep, writes reports/threshold.json
 ├── tests/                 # pytest tests + golden_questions.json
 ├── reports/               # Golden test results (baseline.json, reranked.json)
 ├── test_questions.json    # Sample evaluation questions
@@ -399,6 +400,20 @@ You can also upload the attack files in the app to see it live.
 
 ```bash
 python injection_test.py
+```
+
+### Confidence threshold test
+
+`threshold_test.py` runs 57 questions (the golden set plus 36 more: paraphrases,
+terse queries, and questions with no answer in the files) once with the guard
+off, then replays any threshold from that one run. It counts wrong refusals
+(answer exists but the guard refused), missed answers (retrieval gap, the LLM
+said "not found") and wrong answers (incorrect or made up). Results go to
+`reports/threshold.json`.
+
+```bash
+python threshold_test.py                              # runs the LLM, saves the report
+python threshold_test.py --replay reports/threshold.json   # re-print, no LLM calls
 ```
 
 ### Re-ranking

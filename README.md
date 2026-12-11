@@ -131,7 +131,9 @@ from outside it.
 ├── app.py                 # Streamlit UI: upload, build index, chat loop
 ├── evaluate.py            # Offline evaluation harness (CLI)
 ├── requirements.txt       # Pinned Python dependencies
-├── tests/                 # pytest tests (file health check)
+├── golden_test.py         # 22-question golden test, writes reports/*.json
+├── tests/                 # pytest tests + golden_questions.json
+├── reports/               # Golden test results (baseline.json)
 ├── test_questions.json    # Sample evaluation questions
 ├── sample_docs/           # Example documents + questions for evaluation
 │   └── test_questions.json
@@ -365,6 +367,19 @@ code changes:
 
 ```bash
 python -m pytest tests -v
+```
+
+### Golden question test
+
+`golden_test.py` runs the 22 demo questions (`tests/golden_questions.json`)
+against the 13 Northwind sample files and writes `reports/baseline.json`.
+It reports pass or fail per question, retrieval hit rate (right file in the
+top-k), refusal correctness on the hallucination questions, wrong refusals,
+and average latency. It calls the LLM, so it needs `GROQ_API_KEY`.
+
+```bash
+python golden_test.py                      # saves reports/baseline.json
+python golden_test.py --out reports/x.json
 ```
 
 ---

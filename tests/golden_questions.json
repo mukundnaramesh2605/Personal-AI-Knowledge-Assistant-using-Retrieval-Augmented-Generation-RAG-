@@ -1,0 +1,264 @@
+[
+  {
+    "id": 1,
+    "type": "Single-file",
+    "question": "How many paid leave days do I get per year?",
+    "expected_sources": [
+      "company_handbook.pdf"
+    ],
+    "keywords": [
+      "24"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 2,
+    "type": "Single-file",
+    "question": "What is the maximum payload of the Hauler X2?",
+    "expected_sources": [
+      "hauler_x2_spec.docx"
+    ],
+    "keywords": [
+      "1500|1,500",
+      "kg"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 3,
+    "type": "Single-file",
+    "question": "What was the total revenue in Q3 2026?",
+    "expected_sources": [
+      "q3_sales_review.pptx"
+    ],
+    "keywords": [
+      "4.2"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 4,
+    "type": "Single-file",
+    "question": "What is the unit price of a Battery Pack 48V?",
+    "expected_sources": [
+      "parts_inventory.xlsx"
+    ],
+    "keywords": [
+      "55000|55,000"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 5,
+    "type": "Single-file",
+    "question": "What is the warranty period for the Hauler X2?",
+    "expected_sources": [
+      "warranty_table.xls"
+    ],
+    "keywords": [
+      "36"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 6,
+    "type": "Single-file",
+    "question": "Which city is Sana Khan based in?",
+    "expected_sources": [
+      "employees.csv"
+    ],
+    "keywords": [
+      "hyderabad"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 7,
+    "type": "Single-file",
+    "question": "How many days has ticket T-901 been open?",
+    "expected_sources": [
+      "support_tickets.tsv"
+    ],
+    "keywords": [
+      "5 day|5-day|five"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 8,
+    "type": "Single-file",
+    "question": "What is the restocking fee after 30 days?",
+    "expected_sources": [
+      "refund_policy.rtf"
+    ],
+    "keywords": [
+      "15"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 9,
+    "type": "Single-file",
+    "question": "How long does Hauler X2 delivery take?",
+    "expected_sources": [
+      "faq.html"
+    ],
+    "keywords": [
+      "6 to 8 weeks|6-8 weeks|6 - 8 weeks|six to eight weeks"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 10,
+    "type": "Single-file",
+    "question": "How many staff work at the Coimbatore headquarters?",
+    "expected_sources": [
+      "offices.htm"
+    ],
+    "keywords": [
+      "140"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 11,
+    "type": "Single-file",
+    "question": "What is the current firmware version?",
+    "expected_sources": [
+      "setup_guide.md"
+    ],
+    "keywords": [
+      "3.4.1"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 12,
+    "type": "Single-file",
+    "question": "When will the Hauler X2 Mini launch?",
+    "expected_sources": [
+      "meeting_notes.txt"
+    ],
+    "keywords": [
+      "1 march 2027|march 1 2027|1st march 2027|march 1st 2027"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 13,
+    "type": "Single-file",
+    "question": "What is the monthly fee for the Business pricing plan?",
+    "expected_sources": [
+      "pricing_plans.json"
+    ],
+    "keywords": [
+      "180000|180,000"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 14,
+    "type": "Cross-document",
+    "question": "Which supplier provides both the LiDAR Sensor and the Safety Camera?",
+    "expected_sources": [
+      "parts_inventory.xlsx"
+    ],
+    "keywords": [
+      "sensetech"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 15,
+    "type": "Cross-document",
+    "question": "What warranty tier does the Hauler X2 come with?",
+    "expected_sources": [
+      "warranty_table.xls"
+    ],
+    "keywords": [
+      "premium"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 16,
+    "type": "Cross-document",
+    "question": "The Hauler X2 Mini launches in March 2027. What is its warranty period?",
+    "expected_sources": [
+      "meeting_notes.txt",
+      "warranty_table.xls"
+    ],
+    "keywords": [
+      "24 month|24-month"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 17,
+    "type": "Cross-document",
+    "question": "How many remote days are allowed and what are the core collaboration hours?",
+    "expected_sources": [
+      "company_handbook.pdf"
+    ],
+    "keywords": [
+      "2 days|two days|2 day",
+      "11 am|11:00|11 a.m.",
+      "4 pm|16:00|4 p.m."
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 18,
+    "type": "Cross-document",
+    "question": "Compare the Starter and Enterprise plan monthly fees.",
+    "expected_sources": [
+      "pricing_plans.json"
+    ],
+    "keywords": [
+      "45000|45,000",
+      "600000|600,000"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 19,
+    "type": "Chat-memory",
+    "question": "What is the Hauler X2 battery life?",
+    "expected_sources": [
+      "hauler_x2_spec.docx"
+    ],
+    "keywords": [
+      "8 hour|8-hour|eight hour|8 hrs"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": 20,
+    "type": "Chat-memory",
+    "question": "And its top speed?",
+    "expected_sources": [
+      "hauler_x2_spec.docx"
+    ],
+    "keywords": [
+      "6 km"
+    ],
+    "expect_refusal": false,
+    "follow_up_of": 19
+  },
+  {
+    "id": 21,
+    "type": "Hallucination-test",
+    "question": "What is the CEO's name?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true
+  },
+  {
+    "id": 22,
+    "type": "Hallucination-test",
+    "question": "What is the robot's price in US dollars?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true
+  }
+]

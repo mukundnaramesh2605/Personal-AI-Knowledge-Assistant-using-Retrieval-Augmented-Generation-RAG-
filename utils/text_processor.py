@@ -27,6 +27,17 @@ def _make_splitter(chunk_size, chunk_overlap):
     )
 
 
+def dedupe_chunks(chunks):
+    """Drop chunks whose text is identical (ignoring case and spacing). First one wins."""
+    seen, unique = set(), []
+    for c in chunks:
+        key = " ".join(c["text"].lower().split())
+        if key not in seen:
+            seen.add(key)
+            unique.append(c)
+    return unique
+
+
 def chunk_records(records, chunk_size=DEFAULT_CHUNK_SIZE, chunk_overlap=DEFAULT_CHUNK_OVERLAP):
     """
     Split loader records into overlapping chunks.
@@ -57,7 +68,7 @@ def chunk_records(records, chunk_size=DEFAULT_CHUNK_SIZE, chunk_overlap=DEFAULT_
             meta["chunk_id"] = i
             chunks.append({"text": piece, "metadata": meta})
 
-    return chunks
+    return dedupe_chunks(chunks)
 
 
 def chunk_stats(chunks):

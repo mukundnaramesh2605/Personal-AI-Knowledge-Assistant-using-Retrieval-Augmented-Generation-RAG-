@@ -1,0 +1,998 @@
+{
+  "meta": {
+    "run_at": "2026-12-11T15:26:45",
+    "model": "openai/gpt-oss-120b",
+    "top_k": 4
+  },
+  "summary": {
+    "questions_checked": 36,
+    "avg_sources_shown": {
+      "before": 4.0,
+      "after": 1.028
+    },
+    "avg_precision": {
+      "before": 0.326,
+      "after": 1.0
+    },
+    "answer_supported": {
+      "before": "36/36",
+      "after": "36/36"
+    },
+    "cited_but_no_evidence": 0
+  },
+  "questions": [
+    {
+      "id": "G1",
+      "question": "How many paid leave days do I get per year?",
+      "retrieved_sources": [
+        "company_handbook.pdf (page 1)",
+        "refund_policy.rtf",
+        "employees.csv",
+        "warranty_table.xls (sheet Warranty)"
+      ],
+      "cited_sources": [
+        "company_handbook.pdf (page 1)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 2,
+        "precision": 0.5,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "You receive **24 days of paid annual leave per year**【1】."
+    },
+    {
+      "id": "G2",
+      "question": "What is the maximum payload of the Hauler X2?",
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "setup_guide.md",
+        "q3_sales_review.pptx (slide 3)",
+        "warranty_table.xls (sheet Warranty)"
+      ],
+      "cited_sources": [
+        "hauler_x2_spec.docx"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Hauler X2 has a maximum payload of **1500 kg**【1】."
+    },
+    {
+      "id": "G3",
+      "question": "What was the total revenue in Q3 2026?",
+      "retrieved_sources": [
+        "q3_sales_review.pptx (slide 2)",
+        "q3_sales_review.pptx (slide 1)",
+        "q3_sales_review.pptx (slide 3)",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "q3_sales_review.pptx (slide 2)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The total revenue in Q3 2026 was **4.2 crore INR**【1】."
+    },
+    {
+      "id": "G4",
+      "question": "What is the unit price of a Battery Pack 48V?",
+      "retrieved_sources": [
+        "warranty_table.xls (sheet Warranty)",
+        "parts_inventory.xlsx (sheet Inventory)",
+        "hauler_x2_spec.docx",
+        "pricing_plans.json"
+      ],
+      "cited_sources": [
+        "parts_inventory.xlsx (sheet Inventory)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The unit price of the **Battery Pack 48V** is **55,000 INR**【2】."
+    },
+    {
+      "id": "G5",
+      "question": "What is the warranty period for the Hauler X2?",
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "warranty_table.xls (sheet Warranty)",
+        "setup_guide.md",
+        "faq.html"
+      ],
+      "cited_sources": [
+        "warranty_table.xls (sheet Warranty)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The warranty period for the Hauler X2 is **36 months**【2】."
+    },
+    {
+      "id": "G7",
+      "question": "How many days has ticket T-901 been open?",
+      "retrieved_sources": [
+        "support_tickets.tsv",
+        "meeting_notes.txt",
+        "refund_policy.rtf",
+        "company_handbook.pdf (page 1)"
+      ],
+      "cited_sources": [
+        "support_tickets.tsv"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "Ticket T‑901 has been open for **5 days** (as shown in the support tickets table)【Source: support_tickets.tsv】."
+    },
+    {
+      "id": "G8",
+      "question": "What is the restocking fee after 30 days?",
+      "retrieved_sources": [
+        "refund_policy.rtf",
+        "faq.html",
+        "company_handbook.pdf (page 1)",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "refund_policy.rtf"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The restocking fee after 30 days is **15 percent**【1】."
+    },
+    {
+      "id": "G9",
+      "question": "How long does Hauler X2 delivery take?",
+      "retrieved_sources": [
+        "faq.html",
+        "hauler_x2_spec.docx",
+        "setup_guide.md",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "faq.html"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The standard delivery time for a Hauler X2 is **6 to 8 weeks from order confirmation**【Source: faq.html】."
+    },
+    {
+      "id": "G10",
+      "question": "How many staff work at the Coimbatore headquarters?",
+      "retrieved_sources": [
+        "offices.htm",
+        "company_handbook.pdf (page 1)",
+        "employees.csv",
+        "pricing_plans.json"
+      ],
+      "cited_sources": [
+        "offices.htm"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Coimbatore headquarters has a staff of **140 people**【1】."
+    },
+    {
+      "id": "G12",
+      "question": "When will the Hauler X2 Mini launch?",
+      "retrieved_sources": [
+        "meeting_notes.txt",
+        "hauler_x2_spec.docx",
+        "q3_sales_review.pptx (slide 3)",
+        "setup_guide.md"
+      ],
+      "cited_sources": [
+        "meeting_notes.txt"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Hauler X2 Mini is scheduled to launch on **1 March 2027**【Source: meeting_notes.txt】."
+    },
+    {
+      "id": "G13",
+      "question": "What is the monthly fee for the Business pricing plan?",
+      "retrieved_sources": [
+        "pricing_plans.json",
+        "warranty_table.xls (sheet Warranty)",
+        "q3_sales_review.pptx (slide 2)",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "pricing_plans.json"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Business pricing plan has a monthly fee of **180,000 INR**【Source: pricing_plans.json】."
+    },
+    {
+      "id": "G14",
+      "question": "Which supplier provides both the LiDAR Sensor and the Safety Camera?",
+      "retrieved_sources": [
+        "parts_inventory.xlsx (sheet Inventory)",
+        "support_tickets.tsv",
+        "hauler_x2_spec.docx",
+        "warranty_table.xls (sheet Warranty)"
+      ],
+      "cited_sources": [
+        "parts_inventory.xlsx (sheet Inventory)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The supplier that provides both the LiDAR Sensor and the Safety Camera is **SenseTech** (as shown for Part ID P‑101 and P‑105 in the inventory sheet)【1】."
+    },
+    {
+      "id": "G15",
+      "question": "What warranty tier does the Hauler X2 come with?",
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "warranty_table.xls (sheet Warranty)",
+        "q3_sales_review.pptx (slide 2)",
+        "setup_guide.md"
+      ],
+      "cited_sources": [
+        "warranty_table.xls (sheet Warranty)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Hauler X2 comes with a **Premium** support tier warranty【2】."
+    },
+    {
+      "id": "G16",
+      "question": "The Hauler X2 Mini launches in March 2027. What is its warranty period?",
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "meeting_notes.txt",
+        "warranty_table.xls (sheet Warranty)",
+        "q3_sales_review.pptx (slide 3)"
+      ],
+      "cited_sources": [
+        "warranty_table.xls (sheet Warranty)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The warranty period for the Hauler X2 Mini is **24 months**【3】."
+    },
+    {
+      "id": "G17",
+      "question": "How many remote days are allowed and what are the core collaboration hours?",
+      "retrieved_sources": [
+        "company_handbook.pdf (page 1)",
+        "meeting_notes.txt",
+        "faq.html",
+        "hauler_x2_spec.docx"
+      ],
+      "cited_sources": [
+        "company_handbook.pdf (page 1)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 4,
+        "precision": 1.0,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The handbook states that employees may work remotely **up to 2 days per week**, and the core collaboration hours are **11 AM to 4 PM IST**【1】."
+    },
+    {
+      "id": "G18",
+      "question": "Compare the Starter and Enterprise plan monthly fees.",
+      "retrieved_sources": [
+        "warranty_table.xls (sheet Warranty)",
+        "pricing_plans.json",
+        "company_handbook.pdf (page 1)",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "pricing_plans.json"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Starter plan costs **45,000 INR per month**, while the Enterprise plan costs **600,000 INR per month**【Source: pricing_plans.json (document [2])】."
+    },
+    {
+      "id": "G19",
+      "question": "What is the Hauler X2 battery life?",
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "setup_guide.md",
+        "warranty_table.xls (sheet Warranty)",
+        "faq.html"
+      ],
+      "cited_sources": [
+        "hauler_x2_spec.docx"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 2,
+        "precision": 0.5,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Hauler X2 has a battery life of **8 hours on a single charge**【1】."
+    },
+    {
+      "id": "B1",
+      "question": "When was Northwind Robotics founded?",
+      "retrieved_sources": [
+        "q3_sales_review.pptx (slide 1)",
+        "company_handbook.pdf (page 1)",
+        "meeting_notes.txt",
+        "refund_policy.rtf"
+      ],
+      "cited_sources": [
+        "company_handbook.pdf (page 1)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "Northwind Robotics was founded in **2018**【2】."
+    },
+    {
+      "id": "B2",
+      "question": "How long does it take to fully charge the Hauler X2?",
+      "retrieved_sources": [
+        "setup_guide.md",
+        "hauler_x2_spec.docx",
+        "faq.html",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "setup_guide.md",
+        "hauler_x2_spec.docx"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 2,
+        "precision": 0.5,
+        "supported": true
+      },
+      "after": {
+        "shown": 2,
+        "supporting": 2,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Hauler X2 takes **90 minutes** to fully charge【1†L5-L7】【2†L9-L10】."
+    },
+    {
+      "id": "B3",
+      "question": "How close must an obstacle be before the Hauler X2 stops?",
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "setup_guide.md",
+        "meeting_notes.txt",
+        "q3_sales_review.pptx (slide 3)"
+      ],
+      "cited_sources": [
+        "hauler_x2_spec.docx"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Hauler X2 will stop automatically when an obstacle is detected within **1.2 meters** of the robot. (Source: hauler_x2_spec.docx)"
+    },
+    {
+      "id": "B4",
+      "question": "Which countries does Northwind ship to?",
+      "retrieved_sources": [
+        "faq.html",
+        "meeting_notes.txt",
+        "company_handbook.pdf (page 1)",
+        "q3_sales_review.pptx (slide 1)"
+      ],
+      "cited_sources": [
+        "faq.html"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "Northwind ships within **India** and to the **UAE**【1】."
+    },
+    {
+      "id": "B5",
+      "question": "How many Hauler X2 units were sold in Q3?",
+      "retrieved_sources": [
+        "q3_sales_review.pptx (slide 2)",
+        "q3_sales_review.pptx (slide 3)",
+        "hauler_x2_spec.docx",
+        "warranty_table.xls (sheet Warranty)"
+      ],
+      "cited_sources": [
+        "q3_sales_review.pptx (slide 2)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The documents state that **38 Hauler X2 units** were sold in Q3 2026【Source: q3_sales_review.pptx (slide 2)】."
+    },
+    {
+      "id": "B6",
+      "question": "Who was the biggest client in Q3?",
+      "retrieved_sources": [
+        "q3_sales_review.pptx (slide 2)",
+        "q3_sales_review.pptx (slide 3)",
+        "q3_sales_review.pptx (slide 1)",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "q3_sales_review.pptx (slide 2)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The biggest client in Q3 was **BlueCart Logistics**【1】."
+    },
+    {
+      "id": "B7",
+      "question": "How many unused leave days can be carried forward?",
+      "retrieved_sources": [
+        "company_handbook.pdf (page 1)",
+        "refund_policy.rtf",
+        "faq.html",
+        "hauler_x2_spec.docx"
+      ],
+      "cited_sources": [
+        "company_handbook.pdf (page 1)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "Northwind Robotics allows employees to carry forward **up to 10 unused leave days** to the next year【1】."
+    },
+    {
+      "id": "B9",
+      "question": "How big is the marketing budget for the Mini launch?",
+      "retrieved_sources": [
+        "meeting_notes.txt",
+        "q3_sales_review.pptx (slide 3)",
+        "warranty_table.xls (sheet Warranty)",
+        "q3_sales_review.pptx (slide 2)"
+      ],
+      "cited_sources": [
+        "meeting_notes.txt"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The marketing budget for the Hauler X2 Mini launch is set at **25 lakh INR**【Source: meeting_notes.txt】."
+    },
+    {
+      "id": "B10",
+      "question": "Where is the R&D lab located?",
+      "retrieved_sources": [
+        "offices.htm",
+        "employees.csv",
+        "parts_inventory.xlsx (sheet Inventory)",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "offices.htm"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 2,
+        "precision": 0.5,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The R&D lab is located in **Bangalore, Karnataka**【1】."
+    },
+    {
+      "id": "B11",
+      "question": "When was the Mumbai sales office opened?",
+      "retrieved_sources": [
+        "offices.htm",
+        "employees.csv",
+        "q3_sales_review.pptx (slide 3)",
+        "q3_sales_review.pptx (slide 2)"
+      ],
+      "cited_sources": [
+        "offices.htm"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 2,
+        "precision": 0.5,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Mumbai sales office was opened in 2021 (Source: offices.htm)."
+    },
+    {
+      "id": "B12",
+      "question": "Which department does Priya Nair work in?",
+      "retrieved_sources": [
+        "employees.csv",
+        "offices.htm",
+        "meeting_notes.txt",
+        "q3_sales_review.pptx (slide 2)"
+      ],
+      "cited_sources": [
+        "employees.csv"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "Priya Nair works in the **HR** department【Source [1]】."
+    },
+    {
+      "id": "B13",
+      "question": "What will the Hauler X2 Mini cost?",
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "meeting_notes.txt",
+        "q3_sales_review.pptx (slide 3)",
+        "setup_guide.md"
+      ],
+      "cited_sources": [
+        "meeting_notes.txt"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Hauler X2 Mini will be priced at **12 lakh INR**【Source: meeting_notes.txt (Document [2])】."
+    },
+    {
+      "id": "B14",
+      "question": "How long should the first mapping run take?",
+      "retrieved_sources": [
+        "setup_guide.md",
+        "faq.html",
+        "refund_policy.rtf",
+        "company_handbook.pdf (page 1)"
+      ],
+      "cited_sources": [
+        "setup_guide.md"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 2,
+        "precision": 0.5,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The first mapping run should take about **15 minutes**【1】."
+    },
+    {
+      "id": "B15",
+      "question": "What was the customer satisfaction score?",
+      "retrieved_sources": [
+        "q3_sales_review.pptx (slide 2)",
+        "employees.csv",
+        "warranty_table.xls (sheet Warranty)",
+        "parts_inventory.xlsx (sheet Inventory)"
+      ],
+      "cited_sources": [
+        "q3_sales_review.pptx (slide 2)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The customer satisfaction score reached **92 percent**【1】."
+    },
+    {
+      "id": "B16",
+      "question": "How many days do I have to ask for a full refund?",
+      "retrieved_sources": [
+        "refund_policy.rtf",
+        "faq.html",
+        "pricing_plans.json",
+        "company_handbook.pdf (page 1)"
+      ],
+      "cited_sources": [
+        "refund_policy.rtf"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "You have **30 days** from delivery to request a full refund. (Source: refund_policy.rtf)"
+    },
+    {
+      "id": "B17",
+      "question": "What support tier does the Charging Dock have?",
+      "retrieved_sources": [
+        "warranty_table.xls (sheet Warranty)",
+        "hauler_x2_spec.docx",
+        "support_tickets.tsv",
+        "pricing_plans.json"
+      ],
+      "cited_sources": [
+        "warranty_table.xls (sheet Warranty)"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Charging Dock is listed with a **Basic** support tier【1】."
+    },
+    {
+      "id": "B18",
+      "question": "Sana Khan city",
+      "retrieved_sources": [
+        "employees.csv",
+        "offices.htm",
+        "q3_sales_review.pptx (slide 3)",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "employees.csv"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 3,
+        "precision": 0.75,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "Sana Khan is based in **Hyderabad**【1】."
+    },
+    {
+      "id": "B20",
+      "question": "Hauler X2 payload",
+      "retrieved_sources": [
+        "hauler_x2_spec.docx",
+        "setup_guide.md",
+        "q3_sales_review.pptx (slide 3)",
+        "faq.html"
+      ],
+      "cited_sources": [
+        "hauler_x2_spec.docx"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Hauler X2 has a maximum payload of **1500 kg**【1】."
+    },
+    {
+      "id": "B22",
+      "question": "How many robots does the Enterprise plan include?",
+      "retrieved_sources": [
+        "company_handbook.pdf (page 1)",
+        "pricing_plans.json",
+        "q3_sales_review.pptx (slide 1)",
+        "meeting_notes.txt"
+      ],
+      "cited_sources": [
+        "pricing_plans.json"
+      ],
+      "before": {
+        "shown": 4,
+        "supporting": 1,
+        "precision": 0.25,
+        "supported": true
+      },
+      "after": {
+        "shown": 1,
+        "supporting": 1,
+        "precision": 1.0,
+        "supported": true
+      },
+      "cited_but_no_evidence": [],
+      "answer": "The Enterprise plan includes **20 robots**【Source: pricing_plans.json (document [2])】."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "pairs": 0,
+    "llm_errors": 40,
+    "error_kinds": [
+      "rate_limit"
+    ],
+    "avg_total_off_s": NaN,
+    "avg_total_on_s": NaN,
+    "avg_rerank_time_s": NaN,
+    "avg_llm_off_s": NaN,
+    "avg_llm_on_s": NaN,
+    "extra_end_to_end_s": NaN
+  },
+  "pairs": []
+}

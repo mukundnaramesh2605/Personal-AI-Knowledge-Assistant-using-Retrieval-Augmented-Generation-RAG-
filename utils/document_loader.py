@@ -16,6 +16,8 @@ so nothing fails silently. Passwords are used in memory only, never saved or log
 import io
 import os
 import json
+import unicodedata
+import zipfile
 
 import pandas as pd
 from pypdf import PdfReader
@@ -34,6 +36,9 @@ SUPPORTED_EXTENSIONS = {
 }
 
 
+SUPPORTED_EXTENSIONS_NAMES = {e.lstrip(".") for e in SUPPORTED_EXTENSIONS}
+
+
 def _clean(text):
     """Collapse excess whitespace and strip blank lines."""
     if not text:
@@ -50,6 +55,10 @@ LOADED, LOCKED, PARTIAL, FAILED, SCANNED, EMPTY = (
 
 DAMAGED_MSG = "File looks damaged. Re-save it and upload again."
 OFFICE_EXTENSIONS = {".docx", ".pptx", ".xlsx", ".xls"}
+MAX_FILE_MB = 20          # embedding runs at roughly 13 s per MB of text on a laptop CPU
+NON_ENGLISH_WARNING = ("Mostly non-English text. Search may be unreliable because the "
+                       "embedding model is English-focused.")
+TEXT_EXTENSIONS = {".txt", ".md", ".csv", ".tsv", ".json", ".html", ".htm", ".rtf"}
 
 
 class FileLocked(Exception):
@@ -67,6 +76,60 @@ def _bad_part(ctx, label, err):
     ctx.setdefault("bad_parts", []).append(label)
 
 
+def _sniff(path):
+    """Real file type from the first bytes: pdf, docx, pptx, xlsx, zip, ole, png, jpeg, gif or None."""
+    with open(path, "rb") as f:
+        head = f.read(8)
+    if head.startswith(b"%PDF"):
+        return "pdf"
+    if head.startswith(b"\x89PNG"):
+        return "png"
+    if head.startswith(b"\xff\xd8\xff"):
+        return "jpeg"
+    if head.startswith(b"GIF8"):
+        return "gif"
+    if head.startswith(bytes.fromhex("D0CF11E0A1B11AE1")):
+        return "ole"
+    if head.startswith(b"PK\x03\x04"):
+        try:
+            with zipfile.ZipFile(path) as z:
+                names = z.namelist()
+        except Exception:
+            return "zip"
+        for prefix, kind in (("word/", "docx"), ("ppt/", "pptx"), ("xl/", "xlsx")):
+            if any(n.startswith(prefix) for n in names):
+                return kind
+        return "zip"
+    return None
+
+
+def _extension_mismatch(path, ext):
+    """A friendly message if the content is clearly a different type than the extension says."""
+    real = _sniff(path)
+    if real is None:
+        return None
+    allowed = {".pdf": {"pdf"}, ".docx": {"docx", "zip", "ole"}, ".pptx": {"pptx", "zip", "ole"},
+               ".xlsx": {"xlsx", "zip", "ole"}, ".xls": {"ole", "xlsx", "zip"}}.get(ext)
+    if allowed is None:
+        allowed = set() if ext in TEXT_EXTENSIONS else None
+    if allowed is None or real in allowed:
+        return None
+    name = {"ole": "old Office"}.get(real, real.upper())
+    hint = f" Rename it to .{real} and upload again." if real in SUPPORTED_EXTENSIONS_NAMES else " This type is not supported."
+    return f"This is really a {name} file, not {ext}.{hint}"
+
+
+def _non_english_share(text, limit=5000):
+    """Share of letters (in the first `limit` characters) that are not Latin script."""
+    letters = non_latin = 0
+    for ch in text[:limit]:
+        if ch.isalpha():
+            letters += 1
+            if not unicodedata.name(ch, "").startswith("LATIN"):
+                non_latin += 1
+    return non_latin / letters if letters >= 20 else 0.0
+
+
 def _read_text(path, ctx=None):
     """
     Decode a text file strictly: utf-8 (BOM ok), then Windows-1252.
@@ -75,7 +138,9 @@ def _read_text(path, ctx=None):
     """
     with open(path, "rb") as f:
         raw = f.read()
-    if b"\x00" in raw[:8192]:
+    sample = raw[:8192]
+    controls = sum(1 for b in sample if b < 32 and b not in (9, 10, 13))
+    if b"\x00" in sample or (sample and controls / len(sample) > 0.02):
         raise Unreadable("Looks like a binary file, not text.")
     for enc in ("utf-8-sig", "cp1252"):
         try:
@@ -305,8 +370,15 @@ def inspect_document(path, password=None):
     if loader is None:
         return finish(FAILED, f"Unsupported file type {ext or '(none)'}.")
     try:
-        if os.path.getsize(path) == 0:
+        size = os.path.getsize(path)
+        if size == 0:
             return finish(EMPTY, "File is empty (0 bytes).")
+        if size > MAX_FILE_MB * 1024 * 1024:
+            return finish(FAILED, f"File is {size / 1048576:.0f} MB. Files over {MAX_FILE_MB} MB are "
+                                  "not supported because indexing would be very slow. Split it and upload the parts.")
+        mismatch = _extension_mismatch(path, ext)
+        if mismatch:
+            return finish(FAILED, mismatch)
 
         target = path
         if ext in OFFICE_EXTENSIONS:
@@ -333,6 +405,10 @@ def inspect_document(path, password=None):
         if ext == ".pdf" and ctx.get("pages_total"):
             return finish(SCANNED, "Looks like a scan, text not readable.")
         return finish(EMPTY, "No readable text found in this file.")
+    sample_text = " ".join(r["text"][:2500] for r in records[:3])
+    if _non_english_share(sample_text) > 0.3:
+        warnings = warnings + [NON_ENGLISH_WARNING]
+        ctx["warnings"] = warnings
     reason = "Read fine."
     if warnings:
         reason = " ".join(warnings)

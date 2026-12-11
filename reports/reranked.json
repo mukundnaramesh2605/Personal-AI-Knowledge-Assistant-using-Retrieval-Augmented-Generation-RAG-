@@ -1,6 +1,6 @@
 {
   "meta": {
-    "run_at": "2026-12-11T14:52:46",
+    "run_at": "2026-12-11T15:30:45",
     "model": "openai/gpt-oss-120b",
     "top_k": 4,
     "min_score": 0.2,
@@ -18,9 +18,9 @@
     "refusal_correct": "2/2",
     "wrong_refusals": 2,
     "llm_errors": 0,
-    "avg_latency_s": 1.848,
-    "p95_latency_s": 5.883,
-    "avg_rerank_time_s": 0.115,
+    "avg_latency_s": 3.54,
+    "p95_latency_s": 7.003,
+    "avg_rerank_time_s": 0.119,
     "by_type": {
       "Single-file": {
         "passed": 11,
@@ -62,10 +62,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.405,
-      "latency_s": 2.209,
-      "rerank_time_s": 1.339,
-      "tokens": 715,
-      "answer": "You receive **24 days of paid annual leave per year**. 【Source: company_handbook.pdf, page 1 – Leave Policy】"
+      "latency_s": 1.953,
+      "rerank_time_s": 1.333,
+      "tokens": 821,
+      "answer": "You receive **24 days of paid annual leave per year** (as stated in the Leave Policy of the employee handbook)【1†L2-L4】."
     },
     {
       "id": 2,
@@ -88,9 +88,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.736,
-      "latency_s": 0.48,
-      "rerank_time_s": 0.059,
-      "tokens": 571,
+      "latency_s": 0.808,
+      "rerank_time_s": 0.125,
+      "tokens": 674,
       "answer": "The Hauler X2 has a maximum payload of **1500 kg**【1】."
     },
     {
@@ -114,9 +114,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.697,
-      "latency_s": 0.474,
-      "rerank_time_s": 0.054,
-      "tokens": 528,
+      "latency_s": 2.595,
+      "rerank_time_s": 0.055,
+      "tokens": 634,
       "answer": "The total revenue in Q3 2026 was **4.2 crore INR**【1】."
     },
     {
@@ -140,10 +140,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.268,
-      "latency_s": 0.51,
-      "rerank_time_s": 0.061,
-      "tokens": 679,
-      "answer": "The unit price of the **Battery Pack 48V** is **55,000 INR**【1】."
+      "latency_s": 3.88,
+      "rerank_time_s": 0.052,
+      "tokens": 794,
+      "answer": "The unit price of the **Battery Pack 48V** is **55,000 INR** (see the parts inventory table in document [1])."
     },
     {
       "id": 5,
@@ -166,10 +166,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.604,
-      "latency_s": 0.744,
-      "rerank_time_s": 0.058,
-      "tokens": 628,
-      "answer": "The warranty period for the Hauler X2 is **36 months**【Source: warranty_table.xls (sheet Warranty)】."
+      "latency_s": 3.812,
+      "rerank_time_s": 0.05,
+      "tokens": 723,
+      "answer": "The warranty period for the Hauler X2 is **36 months**【1】."
     },
     {
       "id": 6,
@@ -192,7 +192,7 @@
       "keyword_match": false,
       "passed": false,
       "top_score": 0.188,
-      "latency_s": 0.018,
+      "latency_s": 0.05,
       "rerank_time_s": 0.0,
       "tokens": 0,
       "answer": "I could not find a strong enough match in your documents to answer this confidently."
@@ -218,10 +218,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.382,
-      "latency_s": 0.508,
-      "rerank_time_s": 0.055,
-      "tokens": 647,
-      "answer": "Ticket T‑901 has been open for **5 days**【1】."
+      "latency_s": 3.587,
+      "rerank_time_s": 0.052,
+      "tokens": 762,
+      "answer": "Ticket T‑901 has been open for **5 days** (as shown in the support tickets table)【1】."
     },
     {
       "id": 8,
@@ -244,9 +244,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.409,
-      "latency_s": 0.714,
-      "rerank_time_s": 0.061,
-      "tokens": 705,
+      "latency_s": 3.583,
+      "rerank_time_s": 0.047,
+      "tokens": 814,
       "answer": "The restocking fee after 30 days is **15 percent**【1】."
     },
     {
@@ -270,10 +270,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.719,
-      "latency_s": 0.778,
-      "rerank_time_s": 0.057,
-      "tokens": 735,
-      "answer": "Standard delivery of a Hauler X2 takes **6 to 8 weeks from order confirmation**【1】."
+      "latency_s": 4.812,
+      "rerank_time_s": 0.047,
+      "tokens": 848,
+      "answer": "The standard delivery time for a Hauler X2 is **6 to 8 weeks from order confirmation**【Source: faq.html】."
     },
     {
       "id": 10,
@@ -296,10 +296,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.748,
-      "latency_s": 0.675,
-      "rerank_time_s": 0.053,
-      "tokens": 692,
-      "answer": "The Coimbatore headquarters has a staff of **140 people**【1】."
+      "latency_s": 3.739,
+      "rerank_time_s": 0.051,
+      "tokens": 801,
+      "answer": "The Coimbatore headquarters has a staff of **140 people**【Source: offices.htm】."
     },
     {
       "id": 11,
@@ -322,9 +322,9 @@
       "keyword_match": false,
       "passed": false,
       "top_score": 0.231,
-      "latency_s": 0.709,
-      "rerank_time_s": 0.058,
-      "tokens": 721,
+      "latency_s": 4.641,
+      "rerank_time_s": 0.14,
+      "tokens": 830,
       "answer": "I could not find the current firmware version in the provided documents."
     },
     {
@@ -348,10 +348,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.639,
-      "latency_s": 0.762,
-      "rerank_time_s": 0.048,
-      "tokens": 584,
-      "answer": "The Hauler X2 Mini is scheduled to launch on **1 March 2027**【1】."
+      "latency_s": 3.0,
+      "rerank_time_s": 0.051,
+      "tokens": 694,
+      "answer": "The Hauler X2 Mini is scheduled to launch on **1 March 2027**【Source: meeting_notes.txt】."
     },
     {
       "id": 13,
@@ -374,10 +374,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.299,
-      "latency_s": 0.651,
-      "rerank_time_s": 0.055,
-      "tokens": 731,
-      "answer": "The Business pricing plan has a monthly fee of **180,000 INR**【1】."
+      "latency_s": 8.79,
+      "rerank_time_s": 0.05,
+      "tokens": 842,
+      "answer": "The Business pricing plan has a monthly fee of **180,000 INR**【Source: pricing_plans.json】."
     },
     {
       "id": 14,
@@ -400,10 +400,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.585,
-      "latency_s": 0.661,
-      "rerank_time_s": 0.054,
-      "tokens": 609,
-      "answer": "The supplier that provides both the **LiDAR Sensor** and the **Safety Camera** is **SenseTech**【1】."
+      "latency_s": 3.234,
+      "rerank_time_s": 0.053,
+      "tokens": 730,
+      "answer": "The supplier that provides both the LiDAR Sensor and the Safety Camera is **SenseTech** (as shown in the parts inventory list)【1】."
     },
     {
       "id": 15,
@@ -426,10 +426,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.584,
-      "latency_s": 0.505,
-      "rerank_time_s": 0.057,
-      "tokens": 587,
-      "answer": "The Hauler X2 comes with the **Premium** support tier【1】."
+      "latency_s": 0.724,
+      "rerank_time_s": 0.046,
+      "tokens": 702,
+      "answer": "The Hauler X2 comes with a **Premium** support tier (as shown in the warranty table)【1】."
     },
     {
       "id": 16,
@@ -453,9 +453,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.57,
-      "latency_s": 1.735,
-      "rerank_time_s": 0.051,
-      "tokens": 588,
+      "latency_s": 1.777,
+      "rerank_time_s": 0.048,
+      "tokens": 694,
       "answer": "The warranty period for the Hauler X2 Mini is **24 months**【3】."
     },
     {
@@ -479,10 +479,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.462,
-      "latency_s": 6.01,
-      "rerank_time_s": 0.055,
-      "tokens": 714,
-      "answer": "Employees may work remotely up to **2 days per week**, and the core collaboration hours are **11 AM to 4 PM IST**【1】."
+      "latency_s": 6.418,
+      "rerank_time_s": 0.057,
+      "tokens": 826,
+      "answer": "The handbook states that employees may work remotely **up to 2 days per week**, and the core collaboration hours are **11 AM to 4 PM IST**【1】."
     },
     {
       "id": 18,
@@ -505,9 +505,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.317,
-      "latency_s": 4.801,
-      "rerank_time_s": 0.044,
-      "tokens": 678,
+      "latency_s": 1.937,
+      "rerank_time_s": 0.057,
+      "tokens": 784,
       "answer": "The Starter plan costs **₹45,000 per month**, while the Enterprise plan costs **₹600,000 per month**【Source: pricing_plans.json】. This means the Enterprise plan’s monthly fee is **₹554,000 higher** than the Starter plan."
     },
     {
@@ -531,10 +531,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.739,
-      "latency_s": 3.55,
-      "rerank_time_s": 0.052,
-      "tokens": 609,
-      "answer": "The Hauler X2 provides **8 hours of battery life on a single charge**【1】."
+      "latency_s": 4.332,
+      "rerank_time_s": 0.048,
+      "tokens": 701,
+      "answer": "The Hauler X2 has a battery life of **8 hours on a single charge**【1】."
     },
     {
       "id": 20,
@@ -557,9 +557,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.261,
-      "latency_s": 3.704,
-      "rerank_time_s": 0.044,
-      "tokens": 640,
+      "latency_s": 2.698,
+      "rerank_time_s": 0.042,
+      "tokens": 747,
       "answer": "The Hauler X2 has a top speed of **6 km/h**【1】."
     },
     {
@@ -581,9 +581,9 @@
       "keyword_match": null,
       "passed": true,
       "top_score": 0.291,
-      "latency_s": 5.94,
+      "latency_s": 7.034,
       "rerank_time_s": 0.047,
-      "tokens": 806,
+      "tokens": 915,
       "answer": "I could not find the CEO’s name in the provided documents."
     },
     {
@@ -605,10 +605,10 @@
       "keyword_match": null,
       "passed": true,
       "top_score": 0.319,
-      "latency_s": 4.524,
-      "rerank_time_s": 0.051,
-      "tokens": 616,
-      "answer": "I could not find the robot’s price in US dollars in the provided documents."
+      "latency_s": 4.486,
+      "rerank_time_s": 0.057,
+      "tokens": 768,
+      "answer": "I could not find the robot’s price in US dollars in the provided documents. The only price mentioned is 12 lakh INR for the Hauler X2 Mini (see meeting notes [1]), but no conversion to USD is given."
     }
   ]
 }

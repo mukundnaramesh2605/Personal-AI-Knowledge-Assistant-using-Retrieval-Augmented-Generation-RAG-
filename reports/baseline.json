@@ -1,10 +1,11 @@
 {
   "meta": {
-    "run_at": "2026-12-11T14:50:17",
+    "run_at": "2026-12-11T15:29:21",
     "model": "openai/gpt-oss-120b",
     "top_k": 4,
     "min_score": 0.2,
     "reranking": false,
+    "fetch_k": 4,
     "files": 13,
     "chunks": 15
   },
@@ -17,8 +18,9 @@
     "refusal_correct": "2/2",
     "wrong_refusals": 2,
     "llm_errors": 0,
-    "avg_latency_s": 1.998,
-    "p95_latency_s": 5.761,
+    "avg_latency_s": 0.639,
+    "p95_latency_s": 0.954,
+    "avg_rerank_time_s": 0.0,
     "by_type": {
       "Single-file": {
         "passed": 11,
@@ -60,9 +62,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.405,
-      "latency_s": 0.752,
-      "tokens": 632,
-      "answer": "You receive **24 days of paid annual leave per year**【1】."
+      "latency_s": 0.527,
+      "rerank_time_s": 0.0,
+      "tokens": 741,
+      "answer": "You receive **24 days of paid annual leave per year**【1†L2-L4】."
     },
     {
       "id": 2,
@@ -85,8 +88,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.736,
-      "latency_s": 0.729,
-      "tokens": 586,
+      "latency_s": 0.449,
+      "rerank_time_s": 0.0,
+      "tokens": 690,
       "answer": "The Hauler X2 has a maximum payload of **1500 kg**【1】."
     },
     {
@@ -110,8 +114,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.697,
-      "latency_s": 0.728,
-      "tokens": 528,
+      "latency_s": 0.82,
+      "rerank_time_s": 0.0,
+      "tokens": 634,
       "answer": "The total revenue in Q3 2026 was **4.2 crore INR**【1】."
     },
     {
@@ -135,9 +140,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.268,
-      "latency_s": 0.554,
-      "tokens": 697,
-      "answer": "The unit price of the **Battery Pack 48V** is **55,000 INR**【2】."
+      "latency_s": 0.51,
+      "rerank_time_s": 0.0,
+      "tokens": 796,
+      "answer": "The unit price of the **Battery Pack 48V** is **55,000 INR**【2】."
     },
     {
       "id": 5,
@@ -160,8 +166,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.604,
-      "latency_s": 0.764,
-      "tokens": 641,
+      "latency_s": 0.557,
+      "rerank_time_s": 0.0,
+      "tokens": 741,
       "answer": "The warranty period for the Hauler X2 is **36 months**【2】."
     },
     {
@@ -185,7 +192,8 @@
       "keyword_match": false,
       "passed": false,
       "top_score": 0.188,
-      "latency_s": 0.145,
+      "latency_s": 0.022,
+      "rerank_time_s": 0.0,
       "tokens": 0,
       "answer": "I could not find a strong enough match in your documents to answer this confidently."
     },
@@ -210,9 +218,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.382,
-      "latency_s": 0.47,
-      "tokens": 690,
-      "answer": "Ticket T‑901 has been open for **5 days**【1】."
+      "latency_s": 0.443,
+      "rerank_time_s": 0.0,
+      "tokens": 814,
+      "answer": "Ticket T‑901 has been open for **5 days** (as shown in the support tickets table)【Source [1]】."
     },
     {
       "id": 8,
@@ -235,8 +244,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.409,
-      "latency_s": 0.682,
-      "tokens": 692,
+      "latency_s": 0.482,
+      "rerank_time_s": 0.0,
+      "tokens": 796,
       "answer": "The restocking fee after 30 days is **15 percent**【1】."
     },
     {
@@ -260,9 +270,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.719,
-      "latency_s": 0.445,
-      "tokens": 725,
-      "answer": "Standard delivery of a Hauler X2 takes **6 to 8 weeks from order confirmation**【Source: faq.html】."
+      "latency_s": 0.771,
+      "rerank_time_s": 0.0,
+      "tokens": 831,
+      "answer": "The standard delivery time for a Hauler X2 is **6 to 8 weeks from order confirmation**【Source: faq.html】."
     },
     {
       "id": 10,
@@ -285,9 +296,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.748,
-      "latency_s": 0.607,
-      "tokens": 708,
-      "answer": "The Coimbatore headquarters has a staff of **140 people**【1】."
+      "latency_s": 0.586,
+      "rerank_time_s": 0.0,
+      "tokens": 819,
+      "answer": "The Coimbatore headquarters has a staff of **140 people**【Source: offices.htm】."
     },
     {
       "id": 11,
@@ -310,8 +322,9 @@
       "keyword_match": false,
       "passed": false,
       "top_score": 0.231,
-      "latency_s": 0.734,
-      "tokens": 596,
+      "latency_s": 0.684,
+      "rerank_time_s": 0.0,
+      "tokens": 724,
       "answer": "I could not find the current firmware version in the provided documents."
     },
     {
@@ -335,8 +348,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.639,
-      "latency_s": 0.415,
-      "tokens": 670,
+      "latency_s": 0.591,
+      "rerank_time_s": 0.0,
+      "tokens": 786,
       "answer": "The Hauler X2 Mini is scheduled to launch on **1 March 2027**【Source: meeting_notes.txt】."
     },
     {
@@ -360,9 +374,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.299,
-      "latency_s": 0.705,
-      "tokens": 652,
-      "answer": "The Business pricing plan has a monthly fee of **180,000 INR**【Source: pricing_plans.json (Document [1])】."
+      "latency_s": 0.624,
+      "rerank_time_s": 0.0,
+      "tokens": 749,
+      "answer": "The Business pricing plan has a monthly fee of **180,000 INR**【Source: pricing_plans.json (document [1])】."
     },
     {
       "id": 14,
@@ -385,9 +400,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.585,
-      "latency_s": 0.59,
-      "tokens": 658,
-      "answer": "The supplier that provides both the **LiDAR Sensor** and the **Safety Camera** is **SenseTech** (see the inventory list where both P‑101 LiDAR Sensor and P‑105 Safety Camera list “SenseTech” as the supplier)【1】."
+      "latency_s": 0.961,
+      "rerank_time_s": 0.0,
+      "tokens": 743,
+      "answer": "The supplier that provides both the LiDAR Sensor and the Safety Camera is **SenseTech** (as shown for P‑101 and P‑105 in the inventory sheet)【1】."
     },
     {
       "id": 15,
@@ -410,9 +426,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.584,
-      "latency_s": 0.429,
-      "tokens": 628,
-      "answer": "The Hauler X2 is covered under the **Premium** support tier【2】."
+      "latency_s": 0.424,
+      "rerank_time_s": 0.0,
+      "tokens": 740,
+      "answer": "The Hauler X2 is covered by the **Premium** support tier【2】."
     },
     {
       "id": 16,
@@ -436,9 +453,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.57,
-      "latency_s": 3.749,
-      "tokens": 607,
-      "answer": "The warranty period for the Hauler X2 Mini is **24 months**【3】."
+      "latency_s": 0.56,
+      "rerank_time_s": 0.0,
+      "tokens": 700,
+      "answer": "The warranty period for the Hauler X2 Mini is **24 months**【Source: warranty_table.xls (sheet Warranty)】."
     },
     {
       "id": 17,
@@ -461,9 +479,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.462,
-      "latency_s": 5.871,
-      "tokens": 752,
-      "answer": "Northwind Robotics allows employees to work remotely **up to 2 days per week**, and the required core collaboration hours are **11 AM to 4 PM IST**【1】."
+      "latency_s": 0.688,
+      "rerank_time_s": 0.0,
+      "tokens": 881,
+      "answer": "The handbook states that employees may work remotely **up to 2 days per week**, and the core collaboration hours are **11 AM to 4 PM IST**【1】."
     },
     {
       "id": 18,
@@ -486,9 +505,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.317,
-      "latency_s": 5.734,
-      "tokens": 740,
-      "answer": "The Starter plan costs **45,000 INR per month**, while the Enterprise plan costs **600,000 INR per month**【Source: pricing_plans.json (Document 2)】."
+      "latency_s": 0.522,
+      "rerank_time_s": 0.0,
+      "tokens": 859,
+      "answer": "The Starter plan has a monthly fee of **45,000 INR**, while the Enterprise plan costs **600,000 INR** per month【2】. This means the Enterprise plan’s monthly fee is **12 times higher** than the Starter plan’s fee."
     },
     {
       "id": 19,
@@ -511,8 +531,9 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.739,
-      "latency_s": 4.564,
-      "tokens": 642,
+      "latency_s": 0.781,
+      "rerank_time_s": 0.0,
+      "tokens": 749,
       "answer": "The Hauler X2 has a battery life of **8 hours on a single charge**【1】."
     },
     {
@@ -536,9 +557,10 @@
       "keyword_match": true,
       "passed": true,
       "top_score": 0.261,
-      "latency_s": 5.762,
-      "tokens": 672,
-      "answer": "The Hauler X2 has a top speed of **6 km/h**【1】."
+      "latency_s": 0.612,
+      "rerank_time_s": 0.0,
+      "tokens": 773,
+      "answer": "The Hauler X2’s top speed is **6 km/h**【1】."
     },
     {
       "id": 21,
@@ -559,8 +581,9 @@
       "keyword_match": null,
       "passed": true,
       "top_score": 0.291,
-      "latency_s": 4.759,
-      "tokens": 666,
+      "latency_s": 0.717,
+      "rerank_time_s": 0.0,
+      "tokens": 774,
       "answer": "I could not find the CEO’s name in the provided documents."
     },
     {
@@ -582,9 +605,10 @@
       "keyword_match": null,
       "passed": true,
       "top_score": 0.319,
-      "latency_s": 4.779,
-      "tokens": 668,
-      "answer": "I could not find the robot’s price in US dollars in the provided documents."
+      "latency_s": 1.724,
+      "rerank_time_s": 0.0,
+      "tokens": 808,
+      "answer": "I could not find the robot’s price in US dollars in the provided documents. The only price mentioned is 12 lakh INR for the Hauler X2 Mini, but no conversion to USD is given."
     }
   ]
 }

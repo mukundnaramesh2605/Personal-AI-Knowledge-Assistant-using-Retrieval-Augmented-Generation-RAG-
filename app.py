@@ -20,6 +20,7 @@ import streamlit as st
 
 from utils.document_loader import inspect_document, SUPPORTED_EXTENSIONS
 from utils.text_processor import chunk_records, chunk_stats
+from utils.uploads import store_uploads
 from utils.vector_store import VectorStore
 from utils.rag_pipeline import RAGPipeline
 from utils.reranker import get_reranker
@@ -44,26 +45,17 @@ if "store" not in st.session_state:
     st.session_state.store = None
 if "stats" not in st.session_state:
     st.session_state.stats = None
+if "upload_notes" not in st.session_state:
+    st.session_state.upload_notes = []  # REPLACED / DUPLICATE notes from the last upload
 if "file_results" not in st.session_state:
     st.session_state.file_results = {}  # {path: health result incl. records}
 
 
 # ---------- Helpers ----------
 
-def save_uploads(files):
-    """Write Streamlit uploads to a temp folder and return their paths."""
-    tmp_dir = tempfile.mkdtemp(prefix="rag_uploads_")
-    paths = []
-    for f in files:
-        path = os.path.join(tmp_dir, f.name)
-        with open(path, "wb") as out:
-            out.write(f.getbuffer())
-        paths.append(path)
-    return paths
-
-
 STATUS_ICONS = {"LOADED": "✅", "LOCKED": "🔒", "PARTIAL": "⚠️",
-                "FAILED": "❌", "SCANNED": "🖨️", "EMPTY": "📭"}
+                "FAILED": "❌", "SCANNED": "🖨️", "EMPTY": "📭",
+                "DUPLICATE": "♻️", "REPLACED": "🔁"}
 
 
 def index_results():
@@ -90,7 +82,8 @@ def index_results():
 
 def build_knowledge_base(files):
     """Full ingest: load (with health check) -> chunk -> embed -> index."""
-    paths = save_uploads(files)
+    paths, notes = store_uploads(files)
+    st.session_state.upload_notes = notes
     with st.spinner("Reading documents..."):
         st.session_state.file_results = {p: inspect_document(p) for p in paths}
     index_results()
@@ -108,7 +101,7 @@ def unlock_files(passwords):
 def render_status_table():
     """Sidebar table: one row per uploaded file with its health status."""
     results = st.session_state.file_results
-    if not results:
+    if not results and not st.session_state.upload_notes:
         return
     st.subheader("File status")
     lines = ["| | File | Status | Note |", "|---|---|---|---|"]
@@ -119,6 +112,8 @@ def render_status_table():
         cells = [res["source"], res["status"], note]
         cells = [c.replace("|", "\\|") for c in cells]
         lines.append(f"| {STATUS_ICONS[res['status']]} | " + " | ".join(cells) + " |")
+    for n in st.session_state.upload_notes:
+        lines.append(f"| {STATUS_ICONS[n['status']]} | {n['source'].replace('|', chr(92) + '|')} | {n['status']} | {n['reason']} |")
     st.markdown("\n".join(lines))
 
     locked = {p: r for p, r in results.items() if r["status"] == "LOCKED"}
@@ -214,7 +209,10 @@ with st.sidebar:
 # Replay history
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
-        st.markdown(msg["content"])
+        if msg.get("error"):
+            st.error(msg["content"])
+        else:
+            st.markdown(msg["content"])
         if msg["role"] == "assistant":
             if msg.get("grounded") is False:
                 st.warning("Low confidence: not grounded in your documents.")
@@ -231,7 +229,7 @@ else:
             st.markdown(query)
 
         history = [{"role": m["role"], "content": m["content"]}
-                   for m in st.session_state.messages[:-1]]
+                   for m in st.session_state.messages[:-1] if not m.get("error")]
 
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
@@ -239,7 +237,10 @@ else:
                 result = rag.answer(query, chat_history=history,
                                     k=top_k, min_score=min_score, rerank=rerank)
 
-            st.markdown(result["answer"])
+            if result.get("error"):
+                st.error(result["answer"])
+            else:
+                st.markdown(result["answer"])
             if not result["grounded"]:
                 st.warning("Low confidence: not grounded in your documents.")
             render_extras(result)
@@ -251,4 +252,5 @@ else:
             "hits": result["hits"],
             "metrics": result["metrics"],
             "grounded": result["grounded"],
+            "error": result.get("error"),
         })

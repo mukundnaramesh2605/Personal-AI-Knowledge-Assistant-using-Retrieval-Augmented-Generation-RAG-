@@ -69,4 +69,14 @@ save("blank_lines.txt", b"   \n\n  \n")
 # LOADED with a warning: bytes that are not valid text
 save("bad_encoding.txt", b"Northwind warranty is 24 months \x81\x8d see terms.")
 
+# FAILED: content does not match the extension
+save("report_really_a_pdf.txt", good("company_handbook.pdf"))
+save("spec_really_a_docx.xlsx", good("hauler_x2_spec.docx"))
+save("photo_renamed.txt", b"\x89PNG\r\n\x1a\n" + bytes(range(256)) * 4)
+
+# LOADED with a note: non-English text and an emoji file name
+save("tamil_notes.txt", ("ஹாலர் X2 இயந்திரத்தின் அதிகபட்ச சுமை 1500 கிலோ ஆகும். "
+                         "ஊழியர்கள் ஆண்டுக்கு 24 நாட்கள் விடுப்பு பெறுகிறார்கள்.").encode("utf-8"))
+save("\U0001F4CA Q3 notes \U0001F680.txt", b"Q3 notes: the support code for the pilot is 4711.")
+
 print("Wrote", len(os.listdir(OUT)), "files to", OUT)

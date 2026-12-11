@@ -17,6 +17,7 @@ Set the token locally in .env and on Streamlit Cloud in Secrets.
 """
 
 import os
+import re
 import time
 
 from utils.reranker import DEFAULT_FETCH_K, rerank as rerank_hits
@@ -57,6 +58,59 @@ SYSTEM_PROMPT = (
 )
 
 
+LLM_ERROR_PREFIX = "The model could not generate a response."
+MAX_TOKENS_CEILING = 2048   # cap when retrying an empty answer with more room
+
+
+class MissingKey(Exception):
+    """No API key is configured for the chosen provider."""
+
+
+def explain_error(exc):
+    """
+    Turn an LLM call failure into (kind, friendly message). Never shows raw API text.
+
+    Kinds: missing_key, auth, rate_limit, network, server, bad_request, empty, unknown.
+    The Groq client already retries rate limits, 5xx and connection errors twice
+    before raising, so the errors seen here are the ones that did not clear up.
+    """
+    if isinstance(exc, MissingKey):
+        return "missing_key", ("No API key found. Add GROQ_API_KEY to .env (local) "
+                               "or to Secrets (cloud), then restart the app.")
+    name = type(exc).__name__
+    status = getattr(exc, "status_code", None)
+    if status in (401, 403) or "Authentication" in name or "PermissionDenied" in name:
+        return "auth", "The API key was rejected. Check that GROQ_API_KEY in .env is correct and active."
+    if status == 429 or "RateLimit" in name:
+        return "rate_limit", "The model service is limiting requests right now. Wait a minute and try again."
+    if "Connection" in name or "Timeout" in name:
+        return "network", "Could not reach the model service. Check your internet connection and try again."
+    if (isinstance(status, int) and status >= 500) or "InternalServer" in name:
+        return "server", "The model service had a problem. Try again in a moment."
+    if status in (400, 404, 413, 422) or "BadRequest" in name or "NotFound" in name:
+        return "bad_request", "The model service rejected the request. Try a different model or a shorter question."
+    if name == "EmptyAnswer":
+        return "empty", "The model returned an empty answer. Try again or ask a shorter question."
+    return "unknown", "Something went wrong while generating the answer. Try again."
+
+
+class EmptyAnswer(Exception):
+    """The model finished without writing any text."""
+
+
+def source_label(hit):
+    """Readable label for one chunk: file name plus page, slide or sheet."""
+    meta = hit.get("metadata", {})
+    label = meta.get("source", "unknown")
+    if "page" in meta:
+        label += f" (page {meta['page']})"
+    elif "slide" in meta:
+        label += f" (slide {meta['slide']})"
+    elif "sheet" in meta:
+        label += f" (sheet {meta['sheet']})"
+    return label
+
+
 def format_context(hits):
     """
     Turn retrieved chunks into a labelled context block.
@@ -68,21 +122,48 @@ def format_context(hits):
     """
     blocks, sources, seen = [], [], set()
     for i, hit in enumerate(hits, start=1):
-        meta = hit.get("metadata", {})
-        label = meta.get("source", "unknown")
-        if "page" in meta:
-            label += f" (page {meta['page']})"
-        elif "slide" in meta:
-            label += f" (slide {meta['slide']})"
-        elif "sheet" in meta:
-            label += f" (sheet {meta['sheet']})"
-
+        label = source_label(hit)
         blocks.append(f"[{i}] Source: {label}\n{hit['text']}")
         if label not in seen:
             seen.add(label)
             sources.append(label)
 
     return "\n\n".join(blocks), sources
+
+
+_CITE = re.compile(r"[\u3010\[]\s*(\d+(?:\s*[,\uff0c]\s*\d+)*)[^\u3011\]]*[\u3011\]]")
+
+
+def cited_sources(answer, hits):
+    """
+    Labels of the chunks the answer actually points to, in retrieval order.
+
+    A chunk counts as cited if the answer has its number as [1] (or the model's
+    bracket form), or names its exact label such as "file.pptx (slide 2)". A bare
+    file name counts only for that file's best-ranked chunk. Returns [] when
+    nothing is cited, so callers can fall back to every retrieved source.
+    """
+    cited = set()
+    for group in _CITE.findall(answer):
+        for n in re.split(r"[,\uff0c]", group):
+            if n.strip().isdigit() and 1 <= int(n) <= len(hits):
+                cited.add(int(n) - 1)
+    low = answer.lower()
+    labels = [source_label(h) for h in hits]
+    for i, label in enumerate(labels):
+        if label != hits[i].get("metadata", {}).get("source") and label.lower() in low:
+            cited.add(i)                       # exact "file (page 2)" style mention
+    cited_files = {hits[i].get("metadata", {}).get("source") for i in cited}
+    for i, hit in enumerate(hits):
+        name = hit.get("metadata", {}).get("source", "")
+        if name and name not in cited_files and name.lower() in low:
+            cited.add(i)                       # bare file name: its best-ranked chunk only
+            cited_files.add(name)
+    out = []
+    for i in sorted(cited):
+        if labels[i] not in out:
+            out.append(labels[i])
+    return out
 
 
 def build_messages(context, chat_history, query):
@@ -121,11 +202,15 @@ class RAGPipeline:
         if self.provider == "groq":
             from groq import Groq
             key = token or os.getenv("GROQ_API_KEY")
+            if not key:
+                return None          # reported as a friendly error when a question is asked
             return Groq(api_key=key)
 
         if self.provider == "huggingface":
             from huggingface_hub import InferenceClient
             key = token or os.getenv("HF_TOKEN")
+            if not key:
+                return None
             return InferenceClient(provider="auto", api_key=key)
 
         raise ValueError(f"Unknown provider: {self.provider}")
@@ -135,24 +220,37 @@ class RAGPipeline:
         Call the LLM. Both Groq and HuggingFace return an OpenAI-style
         response, so the access path is the same.
 
+        If the model returns no text (its hidden reasoning can use up max_tokens),
+        retry once with more room before giving up.
+
         Returns (text, token_usage_dict).
         """
-        if self.provider == "groq":
-            resp = self.client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                temperature=self.temperature,
-                max_tokens=self.max_tokens,
-            )
-        else:  # huggingface
-            resp = self.client.chat_completion(
-                messages=messages,
-                model=self.model,
-                temperature=self.temperature,
-                max_tokens=self.max_tokens,
-            )
+        if self.client is None:
+            raise MissingKey()
 
-        text = resp.choices[0].message.content.strip()
+        max_tokens = self.max_tokens
+        for attempt in range(2):
+            if self.provider == "groq":
+                resp = self.client.chat.completions.create(
+                    model=self.model,
+                    messages=messages,
+                    temperature=self.temperature,
+                    max_tokens=max_tokens,
+                )
+            else:  # huggingface
+                resp = self.client.chat_completion(
+                    messages=messages,
+                    model=self.model,
+                    temperature=self.temperature,
+                    max_tokens=max_tokens,
+                )
+            text = (resp.choices[0].message.content or "").strip()
+            if text:
+                break
+            max_tokens = min(max_tokens * 2, MAX_TOKENS_CEILING)
+        else:
+            raise EmptyAnswer()
+
         usage = getattr(resp, "usage", None)
         tokens = {
             "prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
@@ -214,20 +312,26 @@ class RAGPipeline:
                 "answer": ("I could not find a strong enough match in your "
                            "documents to answer this confidently."),
                 "sources": [],
+                "retrieved_sources": [],
                 "hits": hits,
                 "grounded": False,
                 "confidence": round(top_score, 3),
                 "metrics": metrics,
+                "error": None,
+                "error_detail": None,
             }
 
         context, sources = format_context(hits)
         messages = build_messages(context, chat_history, query)
 
         t1 = time.perf_counter()
+        error = error_detail = None
         try:
             answer, tokens = self._generate(messages)
         except Exception as e:
-            answer = f"The model could not generate a response. ({e})"
+            error, friendly = explain_error(e)
+            error_detail = f"{type(e).__name__}: {e}"[:300]     # for logs, not shown to users
+            answer = f"{LLM_ERROR_PREFIX} {friendly}"
             tokens = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
         generation_time = time.perf_counter() - t1
 
@@ -237,11 +341,16 @@ class RAGPipeline:
             **tokens,
         })
 
+        # Show only the sources the answer points to. If it cites none, show all.
+        cited = cited_sources(answer, hits) if not error else []
         return {
             "answer": answer,
-            "sources": sources,
+            "sources": cited or sources,
+            "retrieved_sources": sources,
             "hits": hits,
             "grounded": True,
             "confidence": round(top_score, 3),
             "metrics": metrics,
+            "error": error,                 # None, or a kind from explain_error()
+            "error_detail": error_detail,
         }

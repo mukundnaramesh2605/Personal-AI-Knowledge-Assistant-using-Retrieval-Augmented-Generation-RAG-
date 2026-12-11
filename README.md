@@ -133,7 +133,7 @@ from outside it.
 ├── requirements.txt       # Pinned Python dependencies
 ├── golden_test.py         # 22-question golden test, writes reports/*.json
 ├── tests/                 # pytest tests + golden_questions.json
-├── reports/               # Golden test results (baseline.json)
+├── reports/               # Golden test results (baseline.json, reranked.json)
 ├── test_questions.json    # Sample evaluation questions
 ├── sample_docs/           # Example documents + questions for evaluation
 │   └── test_questions.json
@@ -145,6 +145,7 @@ from outside it.
     ├── document_loader.py # Extract text from 13 file formats
     ├── text_processor.py  # Split text into overlapping chunks
     ├── vector_store.py    # Embed + FAISS index + similarity search
+    ├── reranker.py        # Cross-encoder re-ranking (cached model)
     └── rag_pipeline.py    # Retrieve → prompt → generate, with guard & metrics
 ```
 
@@ -379,8 +380,21 @@ and average latency. It calls the LLM, so it needs `GROQ_API_KEY`.
 
 ```bash
 python golden_test.py                      # saves reports/baseline.json
-python golden_test.py --out reports/x.json
+python golden_test.py --rerank             # saves reports/reranked.json, prints before/after
+python golden_test.py --compare reports/baseline.json reports/reranked.json
+python golden_test.py --rerank --fetch_k 15   # try a larger candidate pool
 ```
+
+### Re-ranking
+
+Turn on **Re-rank results** in the sidebar. The app fetches the top 10 chunks
+from FAISS, re-scores them with a cross-encoder
+(`cross-encoder/ms-marco-MiniLM-L-6-v2`, runs on CPU, loaded once and cached),
+and keeps the best top-k for the prompt. The retrieved-chunks panel shows both
+the vector score and the rerank score. The confidence guard always uses the
+original vector score, because the two scores are on different scales.
+Re-ranking can only reorder what FAISS returns: a chunk that FAISS ranks below
+the candidate pool is never seen by the cross-encoder.
 
 ---
 

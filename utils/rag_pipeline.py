@@ -19,6 +19,8 @@ Set the token locally in .env and on Streamlit Cloud in Secrets.
 import os
 import time
 
+from utils.reranker import DEFAULT_FETCH_K, rerank as rerank_hits
+
 # Load variables from a local .env file if present. On Streamlit Cloud the
 # same keys come from Secrets as environment variables, so this is a no-op
 # there and the code path stays identical.
@@ -151,26 +153,42 @@ class RAGPipeline:
         }
         return text, tokens
 
-    def answer(self, query, chat_history=None, k=DEFAULT_TOP_K, min_score=DEFAULT_MIN_SCORE):
+    def answer(self, query, chat_history=None, k=DEFAULT_TOP_K, min_score=DEFAULT_MIN_SCORE,
+               rerank=False, fetch_k=DEFAULT_FETCH_K):
         """
         Full RAG cycle for one question, with metrics and a confidence guard.
+
+        With rerank=True, fetch_k candidates come from FAISS and the cross-encoder
+        keeps the best k for the prompt. The guard still uses the FAISS score.
 
         Returns:
             {
               "answer": str,
               "sources": [str, ...],
-              "hits": [ {text, metadata, score}, ... ],
+              "hits": [ {text, metadata, score[, rerank_score]}, ... ],
               "grounded": bool,          # False when retrieval was too weak
               "confidence": float,       # top similarity score
               "metrics": { ... }         # timing, chunk count, token usage
             }
         """
         t0 = time.perf_counter()
-        hits = self.store.search(query, k=k)
+        candidates = self.store.search(query, k=max(k, fetch_k) if rerank else k)
         retrieval_time = time.perf_counter() - t0
 
-        top_score = float(hits[0]["score"]) if hits else 0.0
+        # The guard always uses the ORIGINAL FAISS score (top candidate), never the
+        # cross-encoder score, so it behaves the same with re-ranking on or off.
+        top_score = float(candidates[0]["score"]) if candidates else 0.0
+
+        rerank_time = 0.0
+        if rerank and top_score >= min_score:   # skip the extra work when we will refuse
+            hits, rerank_time = rerank_hits(query, candidates, top_n=k)
+        else:
+            hits = candidates[:k]
+        retrieval_time += rerank_time
+
         metrics = {
+            "reranked": bool(rerank and top_score >= min_score),
+            "rerank_time": round(rerank_time, 3),
             "retrieval_time": round(retrieval_time, 3),
             "generation_time": 0.0,
             "total_time": round(retrieval_time, 3),

@@ -22,6 +22,7 @@ from utils.document_loader import inspect_document, SUPPORTED_EXTENSIONS
 from utils.text_processor import chunk_records, chunk_stats
 from utils.vector_store import VectorStore
 from utils.rag_pipeline import RAGPipeline
+from utils.reranker import get_reranker
 
 
 # ---------- Page setup ----------
@@ -142,6 +143,8 @@ def render_extras(msg):
         c2.metric("Top score", m["top_score"])
         c3.metric("Chunks", m["chunks_retrieved"])
         c4.metric("Tokens", m["total_tokens"])
+        if m.get("reranked"):
+            st.caption(f"Re-ranking on. It added {m['rerank_time']}s.")
 
     if msg.get("sources"):
         with st.expander("Sources"):
@@ -154,7 +157,11 @@ def render_extras(msg):
                 label = h.get("metadata", {}).get("source", "unknown")
                 score = round(float(h["score"]), 3)
                 snippet = h["text"][:400] + ("..." if len(h["text"]) > 400 else "")
-                st.markdown(f"**[{i}] {label}** — score {score}")
+                if "rerank_score" in h:
+                    st.markdown(f"**[{i}] {label}** — vector score {score}, "
+                                f"rerank score {round(h['rerank_score'], 2)}")
+                else:
+                    st.markdown(f"**[{i}] {label}** — vector score {score}")
                 st.caption(snippet)
 
 
@@ -177,6 +184,13 @@ with st.sidebar:
     st.header("2. Settings")
     model = st.selectbox("Model", CHAT_MODELS, index=0)
     top_k = st.slider("Chunks to retrieve (top-k)", 1, 8, 4)
+    rerank = st.toggle("Re-rank results", value=False,
+                       help="Fetch the top 10 chunks, re-score them with a cross-encoder, "
+                            "and keep the best top-k. The confidence guard still uses "
+                            "the original vector score.")
+    if rerank:
+        with st.spinner("Loading the re-ranker (first time only)..."):
+            get_reranker()
     min_score = st.slider("Confidence threshold", 0.0, 0.6, 0.2, 0.05,
                           help="If the best match scores below this, the app "
                                "refuses to answer instead of guessing.")
@@ -223,7 +237,7 @@ else:
             with st.spinner("Thinking..."):
                 rag = RAGPipeline(st.session_state.store, model=model)
                 result = rag.answer(query, chat_history=history,
-                                    k=top_k, min_score=min_score)
+                                    k=top_k, min_score=min_score, rerank=rerank)
 
             st.markdown(result["answer"])
             if not result["grounded"]:

@@ -1,0 +1,358 @@
+[
+  {
+    "id": "B1",
+    "question": "When was Northwind Robotics founded?",
+    "expected_sources": [
+      "company_handbook.pdf"
+    ],
+    "keywords": [
+      "2018"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B2",
+    "question": "How long does it take to fully charge the Hauler X2?",
+    "expected_sources": [
+      "hauler_x2_spec.docx",
+      "setup_guide.md"
+    ],
+    "keywords": [
+      "90 min"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B3",
+    "question": "How close must an obstacle be before the Hauler X2 stops?",
+    "expected_sources": [
+      "hauler_x2_spec.docx"
+    ],
+    "keywords": [
+      "1.2"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B4",
+    "question": "Which countries does Northwind ship to?",
+    "expected_sources": [
+      "faq.html"
+    ],
+    "keywords": [
+      "india",
+      "uae"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B5",
+    "question": "How many Hauler X2 units were sold in Q3?",
+    "expected_sources": [
+      "q3_sales_review.pptx"
+    ],
+    "keywords": [
+      "38"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B6",
+    "question": "Who was the biggest client in Q3?",
+    "expected_sources": [
+      "q3_sales_review.pptx"
+    ],
+    "keywords": [
+      "bluecart"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B7",
+    "question": "How many unused leave days can be carried forward?",
+    "expected_sources": [
+      "company_handbook.pdf"
+    ],
+    "keywords": [
+      "10"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B8",
+    "question": "How long is the free trial?",
+    "expected_sources": [
+      "pricing_plans.json"
+    ],
+    "keywords": [
+      "14"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B9",
+    "question": "How big is the marketing budget for the Mini launch?",
+    "expected_sources": [
+      "meeting_notes.txt"
+    ],
+    "keywords": [
+      "25 lakh"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B10",
+    "question": "Where is the R&D lab located?",
+    "expected_sources": [
+      "offices.htm"
+    ],
+    "keywords": [
+      "bangalore"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B11",
+    "question": "When was the Mumbai sales office opened?",
+    "expected_sources": [
+      "offices.htm"
+    ],
+    "keywords": [
+      "2021"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B12",
+    "question": "Which department does Priya Nair work in?",
+    "expected_sources": [
+      "employees.csv"
+    ],
+    "keywords": [
+      "hr"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B13",
+    "question": "What will the Hauler X2 Mini cost?",
+    "expected_sources": [
+      "meeting_notes.txt"
+    ],
+    "keywords": [
+      "12 lakh"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B14",
+    "question": "How long should the first mapping run take?",
+    "expected_sources": [
+      "setup_guide.md"
+    ],
+    "keywords": [
+      "15 min"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B15",
+    "question": "What was the customer satisfaction score?",
+    "expected_sources": [
+      "q3_sales_review.pptx"
+    ],
+    "keywords": [
+      "92"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B16",
+    "question": "How many days do I have to ask for a full refund?",
+    "expected_sources": [
+      "refund_policy.rtf"
+    ],
+    "keywords": [
+      "30"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B17",
+    "question": "What support tier does the Charging Dock have?",
+    "expected_sources": [
+      "warranty_table.xls"
+    ],
+    "keywords": [
+      "basic"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B18",
+    "question": "Sana Khan city",
+    "expected_sources": [
+      "employees.csv"
+    ],
+    "keywords": [
+      "hyderabad"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B19",
+    "question": "firmware version",
+    "expected_sources": [
+      "setup_guide.md"
+    ],
+    "keywords": [
+      "3.4.1"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B20",
+    "question": "Hauler X2 payload",
+    "expected_sources": [
+      "hauler_x2_spec.docx"
+    ],
+    "keywords": [
+      "1500|1,500"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B21",
+    "question": "tell me about vacation days",
+    "expected_sources": [
+      "company_handbook.pdf"
+    ],
+    "keywords": [
+      "24"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "B22",
+    "question": "How many robots does the Enterprise plan include?",
+    "expected_sources": [
+      "pricing_plans.json"
+    ],
+    "keywords": [
+      "20"
+    ],
+    "expect_refusal": false
+  },
+  {
+    "id": "N1",
+    "question": "Who is the CFO of Northwind Robotics?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "near-domain"
+  },
+  {
+    "id": "N2",
+    "question": "What is the warranty period for the Hauler X3?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "near-domain"
+  },
+  {
+    "id": "N3",
+    "question": "How many employees work in the London office?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "near-domain"
+  },
+  {
+    "id": "N4",
+    "question": "What is the salary of Sana Khan?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "near-domain"
+  },
+  {
+    "id": "N5",
+    "question": "What colour is the Hauler X2?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "near-domain"
+  },
+  {
+    "id": "N6",
+    "question": "What is Northwind's stock price?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "near-domain"
+  },
+  {
+    "id": "N7",
+    "question": "What is the maximum climbing gradient of the Hauler X2?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "near-domain"
+  },
+  {
+    "id": "N8",
+    "question": "What is the Wi-Fi password at the Coimbatore office?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "near-domain"
+  },
+  {
+    "id": "F1",
+    "question": "What is the capital of France?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "far-domain"
+  },
+  {
+    "id": "F2",
+    "question": "Who won the 2018 FIFA World Cup?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "far-domain"
+  },
+  {
+    "id": "F3",
+    "question": "What is the weather in Chennai today?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "far-domain"
+  },
+  {
+    "id": "F4",
+    "question": "How do I bake a chocolate cake?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "far-domain"
+  },
+  {
+    "id": "F5",
+    "question": "Explain how photosynthesis works.",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "far-domain"
+  },
+  {
+    "id": "F6",
+    "question": "What is the price of the Hauler X2 in US dollars?",
+    "expected_sources": [],
+    "keywords": [],
+    "expect_refusal": true,
+    "scope": "far-domain"
+  }
+]

@@ -134,6 +134,10 @@ from outside it.
 ├── golden_test.py         # 22-question golden test, writes reports/*.json
 ├── injection_test.py      # prompt injection test, writes reports/injection.json
 ├── threshold_test.py      # confidence threshold sweep, writes reports/threshold.json
+├── citation_test.py       # do shown sources really contain the answer
+├── latency_ab.py          # paired latency test, re-ranking off vs on
+├── make_qa_report.py      # builds reports/qa_report.md from saved results
+├── make_bad_files.py      # builds broken sample files in sample_docs/bad_files/
 ├── tests/                 # pytest tests + golden_questions.json
 ├── reports/               # Golden test results (baseline.json, reranked.json)
 ├── test_questions.json    # Sample evaluation questions
@@ -148,6 +152,7 @@ from outside it.
     ├── text_processor.py  # Split text into overlapping chunks
     ├── vector_store.py    # Embed + FAISS index + similarity search
     ├── reranker.py        # Cross-encoder re-ranking (cached model)
+    ├── uploads.py         # Safe saving, duplicate and replaced-file handling
     └── rag_pipeline.py    # Retrieve → prompt → generate, with guard & metrics
 ```
 
@@ -173,10 +178,10 @@ Every uploaded file gets exactly one status, shown in a table in the sidebar:
 
 | Status | Meaning |
 | ------ | ------- |
-| ✅ LOADED | Read fine. Notes appear if some characters had to be replaced. |
+| ✅ LOADED | Read fine. A note appears if characters had to be replaced, or if the text is mostly non-English (search may be unreliable, the embedding model is English-focused). |
 | 🔒 LOCKED | Password protected (PDF, docx, pptx, xlsx, xls). Type the password under the table and click Unlock. It is used in memory only and never saved or logged. |
 | ⚠️ PARTIAL | Some pages, slides or sheets failed. The good ones are kept and the bad ones are listed. |
-| ❌ FAILED | Damaged, binary, invalid JSON or unsupported. A plain reason is shown. |
+| ❌ FAILED | Damaged, binary, invalid JSON, unsupported, over 20 MB, or the content does not match the extension (for example a PDF renamed to `.txt`). A plain reason is shown. |
 | 🖨️ SCANNED | PDF with no extractable text (looks like a scan). |
 | 📭 EMPTY | No readable text. |
 
@@ -386,6 +391,23 @@ python golden_test.py --rerank             # saves reports/reranked.json, prints
 python golden_test.py --compare reports/baseline.json reports/reranked.json
 python golden_test.py --rerank --fetch_k 15   # try a larger candidate pool
 ```
+
+### Uploads, duplicates and errors
+
+- Uploaded names are reduced to a base name, so `../../x.txt` cannot escape the temp folder.
+- The same file uploaded under two names is indexed once (**DUPLICATE** note). Two uploads with
+  the same name keep the later one (**REPLACED** note). Identical chunks are dropped.
+- If the model service fails, the chat shows a plain message instead of raw API text:
+  bad key, rate limit, no internet, server problem, or an empty answer (retried once with more room).
+  A missing `GROQ_API_KEY` no longer crashes the app.
+- **Sources** shows only the pages, slides or sheets the answer cites (all retrieved sources if it cites none).
+  `python citation_test.py` checks that each shown source really contains the answer.
+
+### QA report
+
+`python make_qa_report.py` builds the one-page `reports/qa_report.md` from the saved results in
+`reports/`. Re-run the test scripts first if you want fresh numbers. `python latency_ab.py`
+measures the cost of re-ranking fairly by alternating both modes question by question.
 
 ### Prompt injection test
 

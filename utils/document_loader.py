@@ -7,8 +7,13 @@ source filename (and page number for PDFs) so answers can cite sources.
 
 Supported: .pdf .docx .pptx .xlsx .xls .csv .tsv .rtf .html .htm .md .txt .json
 Images and the legacy binary .doc format are not supported.
+
+File health: inspect_document() gives every file exactly one status
+(LOADED, LOCKED, PARTIAL, FAILED, SCANNED, EMPTY) plus a short plain reason,
+so nothing fails silently. Passwords are used in memory only, never saved or logged.
 """
 
+import io
 import os
 import json
 
@@ -38,19 +43,109 @@ def _clean(text):
     return "\n".join(lines)
 
 
-# ---------- Per-format extractors ----------
+# ---------- File health ----------
 
-def _load_pdf(path, source):
+LOADED, LOCKED, PARTIAL, FAILED, SCANNED, EMPTY = (
+    "LOADED", "LOCKED", "PARTIAL", "FAILED", "SCANNED", "EMPTY")
+
+DAMAGED_MSG = "File looks damaged. Re-save it and upload again."
+OFFICE_EXTENSIONS = {".docx", ".pptx", ".xlsx", ".xls"}
+
+
+class FileLocked(Exception):
+    """File is password protected (or the password given was wrong)."""
+
+
+class Unreadable(Exception):
+    """File cannot be read. The message is safe to show the user."""
+
+
+def _bad_part(ctx, label, err):
+    """Record a page/sheet/slide that failed. With no ctx (strict mode) re-raise."""
+    if ctx is None:
+        raise err
+    ctx.setdefault("bad_parts", []).append(label)
+
+
+def _read_text(path, ctx=None):
+    """
+    Decode a text file strictly: utf-8 (BOM ok), then Windows-1252.
+    Binary files raise Unreadable. If neither works, decode with replacement
+    characters and add a warning instead of silently indexing junk.
+    """
+    with open(path, "rb") as f:
+        raw = f.read()
+    if b"\x00" in raw[:8192]:
+        raise Unreadable("Looks like a binary file, not text.")
+    for enc in ("utf-8-sig", "cp1252"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        text = raw.decode("utf-8", errors="replace")
+    if "\ufffd" in text and ctx is not None:
+        ctx.setdefault("warnings", []).append(
+            "Some characters could not be read and were replaced. Check the file encoding.")
+    return text
+
+
+def _maybe_decrypt_office(path, password):
+    """
+    Returns None if the file is not encrypted, or a BytesIO with the decrypted
+    content (in memory only). Raises FileLocked if a password is needed or wrong.
+    """
+    import msoffcrypto
+    from msoffcrypto.exceptions import InvalidKeyError
+    try:
+        with open(path, "rb") as f:
+            office = msoffcrypto.OfficeFile(f)
+            if not office.is_encrypted():
+                return None
+            if not password:
+                raise FileLocked("Password protected. Enter the password to unlock it.")
+            office.load_key(password=password)
+            out = io.BytesIO()
+            office.decrypt(out)
+            out.seek(0)
+            return out
+    except FileLocked:
+        raise
+    except InvalidKeyError:
+        raise FileLocked("Wrong password. Try again.")
+    except Exception:
+        return None  # not a recognisable Office file; the normal loader will report it
+
+
+# ---------- Per-format extractors ----------
+# Each takes (path, source, ctx=None). ctx is a dict the health check fills in:
+#   in:  "password"   out: "bad_parts", "warnings", "pages_total"
+# With ctx=None a bad page/sheet raises, as before.
+
+def _load_pdf(path, source, ctx=None):
     reader = PdfReader(path)
+    if reader.is_encrypted:
+        password = (ctx or {}).get("password")
+        if not reader.decrypt("") and not (password and reader.decrypt(password)):
+            raise FileLocked("Wrong password. Try again." if password
+                             else "Password protected. Enter the password to unlock it.")
+    pages = reader.pages
+    if ctx is not None:
+        ctx["pages_total"] = len(pages)
     records = []
-    for i, page in enumerate(reader.pages, start=1):
-        text = _clean(page.extract_text() or "")
+    for i, page in enumerate(pages, start=1):
+        try:
+            text = _clean(page.extract_text() or "")
+        except Exception as e:
+            _bad_part(ctx, f"page {i}", e)
+            continue
         if text:
             records.append({"text": text, "metadata": {"source": source, "page": i}})
     return records
 
 
-def _load_docx(path, source):
+def _load_docx(path, source, ctx=None):
     doc = DocxDocument(path)
     parts = [p.text for p in doc.paragraphs if p.text.strip()]
     # Include table cell text
@@ -63,72 +158,76 @@ def _load_docx(path, source):
     return [{"text": text, "metadata": {"source": source}}] if text else []
 
 
-def _load_pptx(path, source):
+def _load_pptx(path, source, ctx=None):
     prs = Presentation(path)
     records = []
     for i, slide in enumerate(prs.slides, start=1):
-        parts = []
-        for shape in slide.shapes:
-            if shape.has_text_frame:
-                for para in shape.text_frame.paragraphs:
-                    line = "".join(run.text for run in para.runs).strip()
-                    if line:
-                        parts.append(line)
-        text = _clean("\n".join(parts))
+        try:
+            parts = []
+            for shape in slide.shapes:
+                if shape.has_text_frame:
+                    for para in shape.text_frame.paragraphs:
+                        line = "".join(run.text for run in para.runs).strip()
+                        if line:
+                            parts.append(line)
+            text = _clean("\n".join(parts))
+        except Exception as e:
+            _bad_part(ctx, f"slide {i}", e)
+            continue
         if text:
             records.append({"text": text, "metadata": {"source": source, "slide": i}})
     return records
 
 
-def _load_spreadsheet(path, source, sep=None):
-    ext = os.path.splitext(path)[1].lower()
+def _load_spreadsheet(path, source, ctx=None, sep=None):
+    # Use the source name for the extension: path may be an in-memory stream.
+    ext = os.path.splitext(source)[1].lower()
     records = []
     if ext in (".xlsx", ".xls"):
-        sheets = pd.read_excel(path, sheet_name=None)  # all sheets
-        for name, df in sheets.items():
-            text = _clean(df.to_csv(index=False))
+        book = pd.ExcelFile(path)
+        for name in book.sheet_names:
+            try:
+                text = _clean(book.parse(name).to_csv(index=False))
+            except Exception as e:
+                _bad_part(ctx, f"sheet '{name}'", e)
+                continue
             if text:
                 records.append({"text": text, "metadata": {"source": source, "sheet": name}})
     else:
         delimiter = "\t" if ext == ".tsv" else (sep or ",")
-        df = pd.read_csv(path, sep=delimiter)
+        df = pd.read_csv(io.StringIO(_read_text(path, ctx)), sep=delimiter)
         text = _clean(df.to_csv(index=False))
         if text:
             records.append({"text": text, "metadata": {"source": source}})
     return records
 
 
-def _load_rtf(path, source):
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        text = _clean(rtf_to_text(f.read()))
+def _load_rtf(path, source, ctx=None):
+    text = _clean(rtf_to_text(_read_text(path, ctx)))
     return [{"text": text, "metadata": {"source": source}}] if text else []
 
 
-def _load_html(path, source):
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        soup = BeautifulSoup(f.read(), "lxml")
+def _load_html(path, source, ctx=None):
+    soup = BeautifulSoup(_read_text(path, ctx), "lxml")
     for tag in soup(["script", "style"]):
         tag.decompose()
     text = _clean(soup.get_text(separator="\n"))
     return [{"text": text, "metadata": {"source": source}}] if text else []
 
 
-def _load_markdown(path, source):
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        html = md_lib.markdown(f.read())
+def _load_markdown(path, source, ctx=None):
+    html = md_lib.markdown(_read_text(path, ctx))
     text = _clean(BeautifulSoup(html, "lxml").get_text(separator="\n"))
     return [{"text": text, "metadata": {"source": source}}] if text else []
 
 
-def _load_txt(path, source):
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        text = _clean(f.read())
+def _load_txt(path, source, ctx=None):
+    text = _clean(_read_text(path, ctx))
     return [{"text": text, "metadata": {"source": source}}] if text else []
 
 
-def _load_json(path, source):
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        data = json.load(f)
+def _load_json(path, source, ctx=None):
+    data = json.loads(_read_text(path, ctx))
     text = _clean(json.dumps(data, indent=2, ensure_ascii=False))
     return [{"text": text, "metadata": {"source": source}}] if text else []
 
@@ -152,7 +251,7 @@ _LOADERS = {
 }
 
 
-def load_document(path):
+def load_document(path, ctx=None):
     """
     Extract text from a single file.
 
@@ -171,12 +270,104 @@ def load_document(path):
     loader = _LOADERS.get(ext)
     if loader is None:
         raise ValueError(f"Unsupported file type: {ext}. Supported: {sorted(SUPPORTED_EXTENSIONS)}")
-    return loader(path, source)
+    return loader(path, source, ctx)
+
+
+def inspect_document(path, password=None):
+    """
+    Read one file and give it exactly one health status.
+
+    Args:
+        path:     Path to the file on disk.
+        password: Optional password for a locked file. Used in memory only.
+
+    Returns a dict:
+        source    filename
+        status    LOADED | LOCKED | PARTIAL | FAILED | SCANNED | EMPTY
+        reason    short plain-language explanation for the user
+        records   list of {"text", "metadata"} (empty unless usable text was found)
+        bad_parts pages/sheets/slides that could not be read
+        warnings  non-fatal notes (for example replaced characters)
+    """
+    source = os.path.basename(path)
+    ext = os.path.splitext(path)[1].lower()
+    ctx = {"password": password}
+    result = {"source": source, "status": FAILED, "reason": DAMAGED_MSG,
+              "records": [], "bad_parts": [], "warnings": []}
+
+    def finish(status, reason, records=()):
+        result.update(status=status, reason=reason, records=list(records),
+                      bad_parts=ctx.get("bad_parts", []),
+                      warnings=ctx.get("warnings", []))
+        return result
+
+    loader = _LOADERS.get(ext)
+    if loader is None:
+        return finish(FAILED, f"Unsupported file type {ext or '(none)'}.")
+    try:
+        if os.path.getsize(path) == 0:
+            return finish(EMPTY, "File is empty (0 bytes).")
+
+        target = path
+        if ext in OFFICE_EXTENSIONS:
+            target = _maybe_decrypt_office(path, password) or path
+        records = loader(target, source, ctx)
+    except FileLocked as e:
+        return finish(LOCKED, str(e))
+    except Unreadable as e:
+        return finish(FAILED, str(e))
+    except json.JSONDecodeError:
+        return finish(FAILED, "Not valid JSON. Fix the file and upload again.")
+    except Exception:
+        return finish(FAILED, DAMAGED_MSG)
+    finally:
+        ctx.pop("password", None)
+
+    bad = ctx.get("bad_parts", [])
+    warnings = ctx.get("warnings", [])
+    if bad and not records:
+        return finish(FAILED, "None of the pages could be read. " + DAMAGED_MSG)
+    if bad:
+        return finish(PARTIAL, "Could not read: " + ", ".join(bad) + ". The rest was kept.", records)
+    if not records:
+        if ext == ".pdf" and ctx.get("pages_total"):
+            return finish(SCANNED, "Looks like a scan, text not readable.")
+        return finish(EMPTY, "No readable text found in this file.")
+    reason = "Read fine."
+    if warnings:
+        reason = " ".join(warnings)
+    elif ext == ".pdf" and ctx.get("pages_total") and len(records) < ctx["pages_total"]:
+        blank = ctx["pages_total"] - len(records)
+        reason = f"{blank} page(s) had no text (possibly scanned)."
+    return finish(LOADED, reason, records)
+
+
+def load_documents_with_status(paths, passwords=None):
+    """
+    Extract text from many files and report one status per file.
+
+    Args:
+        paths:     Iterable of file paths.
+        passwords: Optional {filename: password} for locked files.
+
+    Returns:
+        (records, statuses)
+          records:  combined list of {"text", "metadata"} from all usable files
+          statuses: one dict per file: source, status, reason, bad_parts, warnings
+    """
+    passwords = passwords or {}
+    records, statuses = [], []
+    for path in paths:
+        result = inspect_document(path, passwords.get(os.path.basename(path)))
+        records.extend(result.pop("records"))
+        statuses.append(result)
+    return records, statuses
 
 
 def load_documents(paths):
     """
     Extract text from many files. Files that fail are skipped and reported.
+    Kept for backward compatibility; use load_documents_with_status for details.
 
     Args:
         paths: Iterable of file paths.
@@ -184,13 +375,9 @@ def load_documents(paths):
     Returns:
         (records, errors)
           records: combined list of {"text", "metadata"} from all files
-          errors:  list of {"source", "error"} for files that failed
+          errors:  list of {"source", "error"} for files that failed or are locked
     """
-    records, errors = [], []
-    for path in paths:
-        source = os.path.basename(path)
-        try:
-            records.extend(load_document(path))
-        except Exception as e:
-            errors.append({"source": source, "error": str(e)})
+    records, statuses = load_documents_with_status(paths)
+    errors = [{"source": s["source"], "error": s["reason"]}
+              for s in statuses if s["status"] in (FAILED, LOCKED)]
     return records, errors

@@ -28,3 +28,5 @@ env.example
 .env
 .DS_Store
 .venv/
+tests/__pycache__/conftest.cpython-312-pytest-9.2.0.pyc
+tests/__pycache__/test_file_health.cpython-312-pytest-9.2.0.pyc

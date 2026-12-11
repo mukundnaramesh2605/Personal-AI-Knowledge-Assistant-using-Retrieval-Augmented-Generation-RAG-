@@ -13,13 +13,12 @@ Standout features:
 Run:  streamlit run app.py
 """
 
-from inspect import signature
 import os
 import tempfile
 
 import streamlit as st
 
-from utils.document_loader import load_documents, SUPPORTED_EXTENSIONS
+from utils.document_loader import inspect_document, SUPPORTED_EXTENSIONS
 from utils.text_processor import chunk_records, chunk_stats
 from utils.vector_store import VectorStore
 from utils.rag_pipeline import RAGPipeline
@@ -44,6 +43,8 @@ if "store" not in st.session_state:
     st.session_state.store = None
 if "stats" not in st.session_state:
     st.session_state.stats = None
+if "file_results" not in st.session_state:
+    st.session_state.file_results = {}  # {path: health result incl. records}
 
 
 # ---------- Helpers ----------
@@ -60,17 +61,16 @@ def save_uploads(files):
     return paths
 
 
-def build_knowledge_base(files):
-    """Full ingest: load -> chunk -> embed -> index. Stores result in session."""
-    paths = save_uploads(files)
+STATUS_ICONS = {"LOADED": "✅", "LOCKED": "🔒", "PARTIAL": "⚠️",
+                "FAILED": "❌", "SCANNED": "🖨️", "EMPTY": "📭"}
 
-    with st.spinner("Reading documents..."):
-        records, errors = load_documents(paths)
 
+def index_results():
+    """Chunk + embed + index every usable file in session_state.file_results."""
+    results = st.session_state.file_results.values()
+    records = [r for res in results for r in res["records"]]
     if not records:
-        st.error("No readable text found in the uploaded files.")
-        if errors:
-            st.write("Skipped:", errors)
+        st.error("No readable text found in the uploaded files. See the status table.")
         return
 
     with st.spinner("Splitting into chunks..."):
@@ -85,9 +85,52 @@ def build_knowledge_base(files):
 
     st.success(f"Ready. Indexed {st.session_state.stats['chunks']} chunks "
                f"from {st.session_state.stats['sources']} file(s).")
-    if errors:
-        st.warning(f"Skipped {len(errors)} file(s): "
-                   + ", ".join(e["source"] for e in errors))
+
+
+def build_knowledge_base(files):
+    """Full ingest: load (with health check) -> chunk -> embed -> index."""
+    paths = save_uploads(files)
+    with st.spinner("Reading documents..."):
+        st.session_state.file_results = {p: inspect_document(p) for p in paths}
+    index_results()
+
+
+def unlock_files(passwords):
+    """Retry locked files with the passwords given, keep the others as they are."""
+    with st.spinner("Unlocking..."):
+        for path, pw in passwords.items():
+            if pw:
+                st.session_state.file_results[path] = inspect_document(path, password=pw)
+    index_results()
+
+
+def render_status_table():
+    """Sidebar table: one row per uploaded file with its health status."""
+    results = st.session_state.file_results
+    if not results:
+        return
+    st.subheader("File status")
+    lines = ["| | File | Status | Note |", "|---|---|---|---|"]
+    for res in results.values():
+        note = res["reason"]
+        if res["status"] == "LOADED" and not res["warnings"] and note == "Read fine.":
+            note = ""
+        cells = [res["source"], res["status"], note]
+        cells = [c.replace("|", "\\|") for c in cells]
+        lines.append(f"| {STATUS_ICONS[res['status']]} | " + " | ".join(cells) + " |")
+    st.markdown("\n".join(lines))
+
+    locked = {p: r for p, r in results.items() if r["status"] == "LOCKED"}
+    if locked:
+        # A form clears the typed passwords on submit; they are never stored.
+        with st.form("unlock_form", clear_on_submit=True):
+            st.caption("Enter the password for each locked file. Passwords are "
+                       "used in memory only and never saved.")
+            entered = {p: st.text_input(r["source"], type="password", key=f"pw_{r['source']}")
+                       for p, r in locked.items()}
+            if st.form_submit_button("Unlock"):
+                unlock_files(entered)
+                st.rerun()
 
 
 def render_extras(msg):
@@ -127,6 +170,8 @@ with st.sidebar:
 
     if st.button("Build knowledge base", type="primary", disabled=not uploaded):
         build_knowledge_base(uploaded)
+
+    render_status_table()
 
     st.divider()
     st.header("2. Settings")

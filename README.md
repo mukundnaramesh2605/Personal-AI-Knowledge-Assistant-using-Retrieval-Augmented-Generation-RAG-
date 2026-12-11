@@ -131,6 +131,7 @@ from outside it.
 ├── app.py                 # Streamlit UI: upload, build index, chat loop
 ├── evaluate.py            # Offline evaluation harness (CLI)
 ├── requirements.txt       # Pinned Python dependencies
+├── tests/                 # pytest tests (file health check)
 ├── test_questions.json    # Sample evaluation questions
 ├── sample_docs/           # Example documents + questions for evaluation
 │   └── test_questions.json
@@ -160,6 +161,25 @@ from outside it.
 > Images and the legacy binary `.doc` format are **not** supported. Files that
 > can't be read are skipped and reported in the UI rather than failing the whole
 > upload.
+
+### File health check
+
+Every uploaded file gets exactly one status, shown in a table in the sidebar:
+
+| Status | Meaning |
+| ------ | ------- |
+| ✅ LOADED | Read fine. Notes appear if some characters had to be replaced. |
+| 🔒 LOCKED | Password protected (PDF, docx, pptx, xlsx, xls). Type the password under the table and click Unlock. It is used in memory only and never saved or logged. |
+| ⚠️ PARTIAL | Some pages, slides or sheets failed. The good ones are kept and the bad ones are listed. |
+| ❌ FAILED | Damaged, binary, invalid JSON or unsupported. A plain reason is shown. |
+| 🖨️ SCANNED | PDF with no extractable text (looks like a scan). |
+| 📭 EMPTY | No readable text. |
+
+Text files are decoded as UTF-8 first, then Windows-1252. If neither works, the
+file still loads but is flagged with a warning instead of silently indexing junk.
+In code: `inspect_document(path, password=None)` and
+`load_documents_with_status(paths, passwords=None)`. The old `load_documents`
+still returns `(records, errors)`.
 
 ---
 
@@ -341,13 +361,21 @@ code changes:
 
 ---
 
+## Running the tests
+
+```bash
+python -m pytest tests -v
+```
+
+---
+
 ## Troubleshooting
 
 | Symptom | Likely cause / fix |
 | ------- | ------------------ |
 | `GROQ_API_KEY not set` banner | Add the key to `.env` (local) or Secrets (cloud). |
 | First run is slow | The embedding model is downloading (~90 MB); subsequent runs use the cache. |
-| "No readable text found" | The file may be image-only (e.g. a scanned PDF) or an unsupported type. |
+| "No readable text found" | Check the File status table in the sidebar. It says whether each file is locked, scanned, empty or damaged. |
 | Answers say "could not find it" | Retrieval scored below the confidence threshold — lower `min_score` or add more relevant documents. |
 | Model errors in an answer | Check provider status and that your API key is valid and has quota. |
 

@@ -87,7 +87,7 @@ from outside it.
 - **Built-in evaluation harness.** Measure retrieval accuracy, latency, guard
   behavior, and answer quality against a set of test questions.
 - **QA test suite.** Golden questions, prompt injection, confidence threshold,
-  citation and latency tests, plus 97 offline tests. A one-page report is
+  citation and latency tests, plus 100 pytest tests (97 run offline, 3 need an API key). A one-page report is
   in [`reports/qa_report.md`](reports/qa_report.md).
 
 ---

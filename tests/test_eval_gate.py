@@ -105,6 +105,31 @@ def test_pacer_waits_only_when_over_budget():
     assert time.monotonic() - t < 0.5
 
 
+def test_answer_with_retry_waits_then_succeeds(monkeypatch):
+    """A short rate limit must not become a failed score: wait, ask again, keep the good answer."""
+    monkeypatch.setattr(ev.time, "sleep", lambda s: None)
+    calls = []
+
+    class FakeRag:
+        def answer(self, q, **kw):
+            calls.append(q)
+            err = "rate_limit" if len(calls) < 3 else None
+            return {"error": err, "answer": "ok", "metrics": {"total_tokens": 100}}
+
+    res = ev.answer_with_retry(FakeRag(), ev.Pacer(), "q")
+    assert res["error"] is None and len(calls) == 3
+
+
+def test_answer_with_retry_gives_up_and_reports_the_kind(monkeypatch):
+    monkeypatch.setattr(ev.time, "sleep", lambda s: None)
+
+    class AlwaysAuth:
+        def answer(self, q, **kw):
+            return {"error": "auth", "answer": "", "metrics": {"total_tokens": 0}}
+
+    assert ev.answer_with_retry(AlwaysAuth(), ev.Pacer(), "q")["error"] == "auth"   # not retried
+
+
 # ---------- 2. Retrieval gate (no API key) ----------
 
 @pytest.fixture(scope="module", params=CONFIGS)
@@ -156,7 +181,7 @@ def test_llm_scores_gate(llm_report):
     s, t = report["summary"], THRESHOLDS["llm"][name]
     failures = []
     if s["llm_errors"] > t["max_llm_errors"]:
-        failures.append(f"llm_errors {s['llm_errors']} > {t['max_llm_errors']}")
+        failures.append(f"llm_errors {s['llm_errors']} > {t['max_llm_errors']} (kinds: {s['error_kinds']})")
     if s["judge_errors"] > t["max_judge_errors"]:
         failures.append(f"judge_errors {s['judge_errors']} > {t['max_judge_errors']}")
     for key in ("hit_rate_at_5", "faithfulness", "relevance", "keyword_pass"):
@@ -175,7 +200,7 @@ def test_declines_questions_the_docs_cannot_answer():
     with open(out, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
     s, t = report["summary"], THRESHOLDS["unanswerable"]
-    assert s["llm_errors"] == 0
+    assert s["llm_errors"] == 0, f"{s['llm_errors']} API errors, kinds: {s['error_kinds']}"
     assert s["decline_rate"] >= t["decline_rate"], f"answered anyway: {s['answered_anyway']}"
 
 

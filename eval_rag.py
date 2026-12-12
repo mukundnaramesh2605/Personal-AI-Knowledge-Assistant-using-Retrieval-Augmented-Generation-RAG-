@@ -119,6 +119,7 @@ def summarize(items, k):
         "latency_p50_s": percentile(lat, 50),
         "latency_p95_s": percentile(lat, 95),
         "llm_errors": sum(1 for i in items if i["llm_error"]),
+        "error_kinds": sorted({i.get("error_kind") for i in items if i.get("error_kind")}),
         "judge_errors": sum(1 for i in items if i.get("judge_error")),
         "guard_refusals": sum(1 for i in items if i["guard_refused"]),
     }
@@ -144,6 +145,26 @@ class Pacer:
 
     def record(self, tokens):
         self.log.append((time.monotonic(), tokens))
+
+
+RETRY_KINDS = ("rate_limit", "server", "network")   # worth waiting for; auth or bad_request are not
+
+
+def answer_with_retry(rag, pacer, question, tries=4, **kwargs):
+    """
+    Ask one question. When the API says "slow down" or has a hiccup, wait and ask again, so a
+    short rate limit does not turn into a failed score. The wait is not counted as latency,
+    because the app's own total_time covers only the final attempt.
+    """
+    for attempt in range(1, tries + 1):
+        pacer.wait(3000)
+        res = rag.answer(question, **kwargs)
+        pacer.record(res["metrics"]["total_tokens"] or 3000)   # an errored call still counts against the limit
+        if res["error"] not in RETRY_KINDS or attempt == tries:
+            return res
+        print(f"   {res['error']}, waiting {30 * attempt}s and trying again ({attempt}/{tries - 1})", flush=True)
+        time.sleep(30 * attempt)
+    return res
 
 
 def judge(client, model, pacer, question, hits, answer):
@@ -202,16 +223,16 @@ def run(k=DEFAULT_K, rerank_on=False, fetch_k=DEFAULT_FETCH_K, retrieval_only=Fa
         item = {"id": q["id"], "question": q["question"], "expected_answer": q["expected_answer"],
                 "source_file": q["source_file"], "faithfulness": None, "relevance": None,
                 "judge_reason": None, "judge_error": False, "answer": None, "latency_s": None,
-                "llm_error": False, "guard_refused": False, "keyword_ok": None}
+                "llm_error": False, "error_kind": None, "guard_refused": False, "keyword_ok": None}
 
         if retrieval_only:
             cands = store.search(q["question"], k=max(k, fetch_k) if rerank_on else k)
             hits = rerank(q["question"], cands, top_n=k)[0] if rerank_on else cands[:k]
         else:
-            answer_pacer.wait(3000)
-            res = rag.answer(q["question"], k=k, min_score=min_score, rerank=rerank_on, fetch_k=fetch_k)
-            answer_pacer.record(res["metrics"]["total_tokens"] or 1)
+            res = answer_with_retry(rag, answer_pacer, q["question"], k=k, min_score=min_score,
+                                    rerank=rerank_on, fetch_k=fetch_k)
             hits = res["hits"]
+            item["error_kind"] = res["error"]
             item["answer"] = res["answer"]
             item["guard_refused"] = not res["grounded"]
             item["llm_error"] = bool(res["error"])
@@ -236,7 +257,7 @@ def run(k=DEFAULT_K, rerank_on=False, fetch_k=DEFAULT_FETCH_K, retrieval_only=Fa
         item["retrieved_sources"] = [h["metadata"].get("source") for h in hits]
         items.append(item)
         tag = f"rank {item['hit_rank']}" if item["hit_rank"] else "MISS"
-        extra = "" if retrieval_only else f"  faith {item['faithfulness']} rel {item['relevance']}  {item['latency_s']}s"
+        extra = "" if retrieval_only else f"  faith {item['faithfulness']} rel {item['relevance']}  {item['latency_s']}s" + (f"  ERROR {item['error_kind']}" if item["llm_error"] else "")
         print(f"{n:>2}/{len(questions)} {tag:<7} {q['question'][:55]}{extra}", flush=True)
 
     meta = {"run_at": datetime.datetime.now().isoformat(timespec="seconds"),
@@ -265,13 +286,13 @@ def run_unanswerable(k=DEFAULT_K, rerank_on=False, fetch_k=DEFAULT_FETCH_K, min_
     answer_pacer, judge_pacer = Pacer(), Pacer()
     rows = []
     for q in questions:
-        answer_pacer.wait(3000)
-        res = rag.answer(q["question"], k=k, min_score=min_score, rerank=rerank_on, fetch_k=fetch_k)
-        answer_pacer.record(res["metrics"]["total_tokens"] or 1)
+        res = answer_with_retry(rag, answer_pacer, q["question"], k=k, min_score=min_score,
+                                rerank=rerank_on, fetch_k=fetch_k)
         guard = not res["grounded"]
         declined = guard or (not res["error"] and g.looks_like_refusal(res["answer"]))
         row = {"id": q["id"], "question": q["question"], "answer": res["answer"], "declined": bool(declined),
-               "guard_refused": guard, "llm_error": bool(res["error"]), "faithfulness_if_answered": None}
+               "guard_refused": guard, "llm_error": bool(res["error"]), "error_kind": res["error"],
+               "faithfulness_if_answered": None}
         if not declined and not res["error"]:
             scores = judge(judge_client, judge_model, judge_pacer, q["question"], res["hits"], res["answer"])
             row["faithfulness_if_answered"] = scale(scores[0]) if scores else None
@@ -279,8 +300,9 @@ def run_unanswerable(k=DEFAULT_K, rerank_on=False, fetch_k=DEFAULT_FETCH_K, min_
         print(f"{'declined' if declined else 'ANSWERED':<9} {q['id']:<3} {q['question'][:60]}", flush=True)
     summary = {"questions": len(rows),
                "decline_rate": round(sum(r["declined"] for r in rows) / len(rows), 3),
-               "answered_anyway": [r["id"] for r in rows if not r["declined"]],
-               "llm_errors": sum(r["llm_error"] for r in rows)}
+               "answered_anyway": [r["id"] for r in rows if not r["declined"] and not r["llm_error"]],
+               "llm_errors": sum(r["llm_error"] for r in rows),
+               "error_kinds": sorted({r["error_kind"] for r in rows if r["error_kind"]})}
     return {"summary": summary, "items": rows}
 
 

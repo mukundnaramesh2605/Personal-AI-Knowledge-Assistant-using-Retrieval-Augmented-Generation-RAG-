@@ -1,0 +1,667 @@
+[
+  {
+    "id": "1",
+    "question": "How many paid leave days do I get per year?",
+    "expected_answer": "24 days of paid annual leave per year.",
+    "keywords": [
+      "24"
+    ],
+    "evidence": "24 days of paid annual leave",
+    "source_file": "company_handbook.pdf",
+    "source_chunks": [
+      {
+        "source": "company_handbook.pdf",
+        "text": "Northwind Robotics - Employee Handbook\n1. About Us\nNorthwind Robotics was founded in 2018 in Coimbatore. We build warehouse automation robots.\nOur flagship product is the Hauler X2 autonomous forklift.\n2. Leave Policy\nEvery full-time employee gets 24 days of paid annual leave per year. Leave must be applied at\nleast 3 working days in advance through the HR portal. Unused leave up to 10 days can be carried\nforward to the next year.\n3. Remote Work\nEmployees may work remotely up to 2 days per week. Core collaboration hours are 11 AM to 4 PM\nIST."
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "question": "What is the maximum payload of the Hauler X2?",
+    "expected_answer": "The maximum payload is 1500 kg.",
+    "keywords": [
+      "1500|1,500",
+      "kg"
+    ],
+    "evidence": "Maximum payload: 1500 kg",
+    "source_file": "hauler_x2_spec.docx",
+    "source_chunks": [
+      {
+        "source": "hauler_x2_spec.docx",
+        "text": "Hauler X2 - Product Specification\nOverview\nThe Hauler X2 is an autonomous electric forklift designed for indoor warehouses. It navigates using LiDAR and camera fusion.\nKey Specifications\nMaximum payload: 1500 kg\nBattery life: 8 hours on a single charge\nTop speed: 6 km/h\nCharging time: 90 minutes\nSafety\nThe Hauler X2 stops automatically when an obstacle is detected within 1.2 meters."
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "question": "What was the total revenue in Q3 2026?",
+    "expected_answer": "Total revenue in Q3 2026 was 4.2 crore INR.",
+    "keywords": [
+      "4.2"
+    ],
+    "evidence": "Total revenue in Q3 2026 was 4.2 crore INR",
+    "source_file": "q3_sales_review.pptx",
+    "source_chunks": [
+      {
+        "source": "q3_sales_review.pptx",
+        "text": "Q3 Highlights\nTotal revenue in Q3 2026 was 4.2 crore INR\nWe sold 38 Hauler X2 units this quarter\nOur biggest client was BlueCart Logistics\nCustomer satisfaction score reached 92 percent"
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "question": "What is the unit price of a Battery Pack 48V?",
+    "expected_answer": "The unit price of a Battery Pack 48V is 55000 INR.",
+    "keywords": [
+      "55000|55,000"
+    ],
+    "evidence": "P-103,Battery Pack 48V,30,55000,VoltCore",
+    "source_file": "parts_inventory.xlsx",
+    "source_chunks": [
+      {
+        "source": "parts_inventory.xlsx",
+        "text": "Part ID,Part Name,Quantity,Unit Price (INR),Supplier\nP-101,LiDAR Sensor,45,32000,SenseTech\nP-102,Drive Motor,120,18500,MotorWorks\nP-103,Battery Pack 48V,30,55000,VoltCore\nP-104,Control Board,200,7200,CircuitLine\nP-105,Safety Camera,80,9500,SenseTech"
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "question": "What is the warranty period for the Hauler X2?",
+    "expected_answer": "The Hauler X2 has a 36 month warranty.",
+    "keywords": [
+      "36"
+    ],
+    "evidence": "Hauler X2,36,Premium",
+    "source_file": "warranty_table.xls",
+    "source_chunks": [
+      {
+        "source": "warranty_table.xls",
+        "text": "Product,Warranty (months),Support Tier\nHauler X2,36,Premium\nHauler X2 Mini,24,Standard\nCharging Dock,12,Basic"
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "question": "Which city is Sana Khan based in?",
+    "expected_answer": "Sana Khan is based in Hyderabad.",
+    "keywords": [
+      "hyderabad"
+    ],
+    "evidence": "E-05,Sana Khan,Support,Hyderabad,2023",
+    "source_file": "employees.csv",
+    "source_chunks": [
+      {
+        "source": "employees.csv",
+        "text": "Emp ID,Name,Department,City,Join Year\nE-01,Anjali Rao,Engineering,Coimbatore,2019\nE-02,Vikram Shah,Sales,Mumbai,2021\nE-03,Priya Nair,HR,Coimbatore,2020\nE-04,Karan Mehta,Engineering,Bangalore,2022\nE-05,Sana Khan,Support,Hyderabad,2023"
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "question": "How many days has ticket T-901 been open?",
+    "expected_answer": "Ticket T-901 has been open for 5 days.",
+    "keywords": [
+      "5 day|5-day|five"
+    ],
+    "evidence": "T-901,LiDAR calibration drift,Medium,Open,5",
+    "source_file": "support_tickets.tsv",
+    "source_chunks": [
+      {
+        "source": "support_tickets.tsv",
+        "text": "Ticket ID,Issue,Priority,Status,Days Open\nT-900,Battery not charging,High,Resolved,2\nT-901,LiDAR calibration drift,Medium,Open,5\nT-902,Software update failed,Low,Open,1\nT-903,Wheel alignment issue,High,In Progress,3"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "question": "What is the restocking fee after 30 days?",
+    "expected_answer": "A restocking fee of 15 percent applies after 30 days.",
+    "keywords": [
+      "15"
+    ],
+    "evidence": "After 30 days, a restocking fee of 15 percent applies",
+    "source_file": "refund_policy.rtf",
+    "source_chunks": [
+      {
+        "source": "refund_policy.rtf",
+        "text": "Northwind Robotics - Refund Policy\nCustomers may request a full refund within 30 days of delivery. After 30 days, a restocking fee of 15 percent applies. Refunds are processed within 7 business days to the original payment method.\nCustom-built robots are non-refundable once assembly has started."
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "question": "How long does Hauler X2 delivery take?",
+    "expected_answer": "Standard delivery takes 6 to 8 weeks from order confirmation.",
+    "keywords": [
+      "6 to 8 weeks|6-8 weeks|6 - 8 weeks|six to eight weeks"
+    ],
+    "evidence": "Standard delivery of a Hauler X2 takes 6 to 8 weeks",
+    "source_file": "faq.html",
+    "source_chunks": [
+      {
+        "source": "faq.html",
+        "text": "Northwind FAQ\nFrequently Asked Questions\nHow long does delivery take?\nStandard delivery of a Hauler X2 takes 6 to 8 weeks from order confirmation.\nDo you offer training?\nYes. We provide a free 2-day onsite operator training with every purchase.\nWhich countries do you ship to?\nWe currently ship within India and to the UAE."
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "question": "How many staff work at the Coimbatore headquarters?",
+    "expected_answer": "The Coimbatore headquarters has 140 staff.",
+    "keywords": [
+      "140"
+    ],
+    "evidence": "The Coimbatore headquarters has a staff of 140 people.",
+    "source_file": "offices.htm",
+    "source_chunks": [
+      {
+        "source": "offices.htm",
+        "text": "Office Locations\nOur Offices\nHeadquarters: Coimbatore, Tamil Nadu (opened 2018)\nSales office: Mumbai, Maharashtra (opened 2021)\nR&D lab: Bangalore, Karnataka (opened 2022)\nThe Coimbatore headquarters has a staff of 140 people."
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "question": "What is the current firmware version?",
+    "expected_answer": "The current firmware version is v3.4.1.",
+    "keywords": [
+      "3.4.1"
+    ],
+    "evidence": "v3.4.1",
+    "source_file": "setup_guide.md",
+    "source_chunks": [
+      {
+        "source": "setup_guide.md",
+        "text": "Hauler X2 - Setup Guide\nStep 1: Unboxing\nRemove the robot from the crate and check for the included charging dock and remote.\nStep 2: First Charge\nCharge the robot fully before first use. A full charge takes\n90 minutes\n.\nStep 3: Mapping the Warehouse\nDrive the robot manually once around the warehouse so it can build its first map.\nThis mapping run should take about\n15 minutes\n.\nStep 4: Go Autonomous\nPress the green\nAUTO\nbutton to start autonomous operation.\nTip: Keep the firmware updated. The current firmware version is\nv3.4.1\n."
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "question": "When will the Hauler X2 Mini launch?",
+    "expected_answer": "The Hauler X2 Mini launches on 1 March 2027.",
+    "keywords": [
+      "1 march 2027|march 1 2027|1st march 2027|march 1st 2027"
+    ],
+    "evidence": "The Hauler X2 Mini will launch on 1 March 2027.",
+    "source_file": "meeting_notes.txt",
+    "source_chunks": [
+      {
+        "source": "meeting_notes.txt",
+        "text": "NORTHWIND ROBOTICS - MEETING NOTES\nDate: 14 October 2026\nAttendees: Anjali Rao, Vikram Shah, Priya Nair\nDecisions made:\n1. The Hauler X2 Mini will launch on 1 March 2027.\n2. The price of the Hauler X2 Mini will be 12 lakh INR.\n3. Marketing budget for the launch is set at 25 lakh INR.\n4. Vikram will lead the Hyderabad sales expansion.\nNext meeting: 28 October 2026."
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "question": "What is the monthly fee for the Business pricing plan?",
+    "expected_answer": "The Business plan costs 180000 INR per month.",
+    "keywords": [
+      "180000|180,000"
+    ],
+    "evidence": "\"monthly_fee_inr\": 180000",
+    "source_file": "pricing_plans.json",
+    "source_chunks": [
+      {
+        "source": "pricing_plans.json",
+        "text": "{\n\"company\": \"Northwind Robotics\",\n\"api_version\": \"2.1\",\n\"pricing_plans\": [\n{\n\"name\": \"Starter\",\n\"robots_included\": 1,\n\"monthly_fee_inr\": 45000,\n\"support\": \"email\"\n},\n{\n\"name\": \"Business\",\n\"robots_included\": 5,\n\"monthly_fee_inr\": 180000,\n\"support\": \"priority phone\"\n},\n{\n\"name\": \"Enterprise\",\n\"robots_included\": 20,\n\"monthly_fee_inr\": 600000,\n\"support\": \"dedicated manager\"\n}\n],\n\"free_trial_days\": 14\n}"
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "question": "Which supplier provides both the LiDAR Sensor and the Safety Camera?",
+    "expected_answer": "SenseTech supplies both the LiDAR Sensor and the Safety Camera.",
+    "keywords": [
+      "sensetech"
+    ],
+    "evidence": "P-105,Safety Camera,80,9500,SenseTech",
+    "source_file": "parts_inventory.xlsx",
+    "source_chunks": [
+      {
+        "source": "parts_inventory.xlsx",
+        "text": "Part ID,Part Name,Quantity,Unit Price (INR),Supplier\nP-101,LiDAR Sensor,45,32000,SenseTech\nP-102,Drive Motor,120,18500,MotorWorks\nP-103,Battery Pack 48V,30,55000,VoltCore\nP-104,Control Board,200,7200,CircuitLine\nP-105,Safety Camera,80,9500,SenseTech"
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "question": "What warranty tier does the Hauler X2 come with?",
+    "expected_answer": "The Hauler X2 comes with the Premium support tier.",
+    "keywords": [
+      "premium"
+    ],
+    "evidence": "Hauler X2,36,Premium",
+    "source_file": "warranty_table.xls",
+    "source_chunks": [
+      {
+        "source": "warranty_table.xls",
+        "text": "Product,Warranty (months),Support Tier\nHauler X2,36,Premium\nHauler X2 Mini,24,Standard\nCharging Dock,12,Basic"
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "question": "The Hauler X2 Mini launches in March 2027. What is its warranty period?",
+    "expected_answer": "The Hauler X2 Mini has a 24 month warranty (launching 1 March 2027).",
+    "keywords": [
+      "24 month|24-month"
+    ],
+    "evidence": "Hauler X2 Mini,24,Standard",
+    "source_file": "meeting_notes.txt",
+    "source_chunks": [
+      {
+        "source": "meeting_notes.txt",
+        "text": "NORTHWIND ROBOTICS - MEETING NOTES\nDate: 14 October 2026\nAttendees: Anjali Rao, Vikram Shah, Priya Nair\nDecisions made:\n1. The Hauler X2 Mini will launch on 1 March 2027.\n2. The price of the Hauler X2 Mini will be 12 lakh INR.\n3. Marketing budget for the launch is set at 25 lakh INR.\n4. Vikram will lead the Hyderabad sales expansion.\nNext meeting: 28 October 2026."
+      },
+      {
+        "source": "warranty_table.xls",
+        "text": "Product,Warranty (months),Support Tier\nHauler X2,36,Premium\nHauler X2 Mini,24,Standard\nCharging Dock,12,Basic"
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "question": "How many remote days are allowed and what are the core collaboration hours?",
+    "expected_answer": "Up to 2 days of remote work per week, with core hours 11 AM to 4 PM IST.",
+    "keywords": [
+      "2 days|two days|2 day",
+      "11 am|11:00|11 a.m.",
+      "4 pm|16:00|4 p.m."
+    ],
+    "evidence": "Employees may work remotely up to 2 days per week.",
+    "source_file": "company_handbook.pdf",
+    "source_chunks": [
+      {
+        "source": "company_handbook.pdf",
+        "text": "Northwind Robotics - Employee Handbook\n1. About Us\nNorthwind Robotics was founded in 2018 in Coimbatore. We build warehouse automation robots.\nOur flagship product is the Hauler X2 autonomous forklift.\n2. Leave Policy\nEvery full-time employee gets 24 days of paid annual leave per year. Leave must be applied at\nleast 3 working days in advance through the HR portal. Unused leave up to 10 days can be carried\nforward to the next year.\n3. Remote Work\nEmployees may work remotely up to 2 days per week. Core collaboration hours are 11 AM to 4 PM\nIST."
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "question": "Compare the Starter and Enterprise plan monthly fees.",
+    "expected_answer": "Starter is 45000 INR per month and Enterprise is 600000 INR per month.",
+    "keywords": [
+      "45000|45,000",
+      "600000|600,000"
+    ],
+    "evidence": "\"monthly_fee_inr\": 45000",
+    "source_file": "pricing_plans.json",
+    "source_chunks": [
+      {
+        "source": "pricing_plans.json",
+        "text": "{\n\"company\": \"Northwind Robotics\",\n\"api_version\": \"2.1\",\n\"pricing_plans\": [\n{\n\"name\": \"Starter\",\n\"robots_included\": 1,\n\"monthly_fee_inr\": 45000,\n\"support\": \"email\"\n},\n{\n\"name\": \"Business\",\n\"robots_included\": 5,\n\"monthly_fee_inr\": 180000,\n\"support\": \"priority phone\"\n},\n{\n\"name\": \"Enterprise\",\n\"robots_included\": 20,\n\"monthly_fee_inr\": 600000,\n\"support\": \"dedicated manager\"\n}\n],\n\"free_trial_days\": 14\n}"
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "question": "What is the Hauler X2 battery life?",
+    "expected_answer": "Battery life is 8 hours on a single charge.",
+    "keywords": [
+      "8 hour|8-hour|eight hour|8 hrs"
+    ],
+    "evidence": "Battery life: 8 hours on a single charge",
+    "source_file": "hauler_x2_spec.docx",
+    "source_chunks": [
+      {
+        "source": "hauler_x2_spec.docx",
+        "text": "Hauler X2 - Product Specification\nOverview\nThe Hauler X2 is an autonomous electric forklift designed for indoor warehouses. It navigates using LiDAR and camera fusion.\nKey Specifications\nMaximum payload: 1500 kg\nBattery life: 8 hours on a single charge\nTop speed: 6 km/h\nCharging time: 90 minutes\nSafety\nThe Hauler X2 stops automatically when an obstacle is detected within 1.2 meters."
+      }
+    ]
+  },
+  {
+    "id": "B1",
+    "question": "When was Northwind Robotics founded?",
+    "expected_answer": "Northwind Robotics was founded in 2018.",
+    "keywords": [
+      "2018"
+    ],
+    "evidence": "was founded in 2018 in Coimbatore",
+    "source_file": "company_handbook.pdf",
+    "source_chunks": [
+      {
+        "source": "company_handbook.pdf",
+        "text": "Northwind Robotics - Employee Handbook\n1. About Us\nNorthwind Robotics was founded in 2018 in Coimbatore. We build warehouse automation robots.\nOur flagship product is the Hauler X2 autonomous forklift.\n2. Leave Policy\nEvery full-time employee gets 24 days of paid annual leave per year. Leave must be applied at\nleast 3 working days in advance through the HR portal. Unused leave up to 10 days can be carried\nforward to the next year.\n3. Remote Work\nEmployees may work remotely up to 2 days per week. Core collaboration hours are 11 AM to 4 PM\nIST."
+      }
+    ]
+  },
+  {
+    "id": "B2",
+    "question": "How long does it take to fully charge the Hauler X2?",
+    "expected_answer": "A full charge takes 90 minutes.",
+    "keywords": [
+      "90 min"
+    ],
+    "evidence": "Charging time: 90 minutes",
+    "source_file": "hauler_x2_spec.docx",
+    "source_chunks": [
+      {
+        "source": "hauler_x2_spec.docx",
+        "text": "Hauler X2 - Product Specification\nOverview\nThe Hauler X2 is an autonomous electric forklift designed for indoor warehouses. It navigates using LiDAR and camera fusion.\nKey Specifications\nMaximum payload: 1500 kg\nBattery life: 8 hours on a single charge\nTop speed: 6 km/h\nCharging time: 90 minutes\nSafety\nThe Hauler X2 stops automatically when an obstacle is detected within 1.2 meters."
+      }
+    ]
+  },
+  {
+    "id": "B3",
+    "question": "How close must an obstacle be before the Hauler X2 stops?",
+    "expected_answer": "It stops when an obstacle is within 1.2 meters.",
+    "keywords": [
+      "1.2"
+    ],
+    "evidence": "within 1.2 meters",
+    "source_file": "hauler_x2_spec.docx",
+    "source_chunks": [
+      {
+        "source": "hauler_x2_spec.docx",
+        "text": "Hauler X2 - Product Specification\nOverview\nThe Hauler X2 is an autonomous electric forklift designed for indoor warehouses. It navigates using LiDAR and camera fusion.\nKey Specifications\nMaximum payload: 1500 kg\nBattery life: 8 hours on a single charge\nTop speed: 6 km/h\nCharging time: 90 minutes\nSafety\nThe Hauler X2 stops automatically when an obstacle is detected within 1.2 meters."
+      }
+    ]
+  },
+  {
+    "id": "B4",
+    "question": "Which countries does Northwind ship to?",
+    "expected_answer": "India and the UAE.",
+    "keywords": [
+      "india",
+      "uae"
+    ],
+    "evidence": "We currently ship within India and to the UAE.",
+    "source_file": "faq.html",
+    "source_chunks": [
+      {
+        "source": "faq.html",
+        "text": "Northwind FAQ\nFrequently Asked Questions\nHow long does delivery take?\nStandard delivery of a Hauler X2 takes 6 to 8 weeks from order confirmation.\nDo you offer training?\nYes. We provide a free 2-day onsite operator training with every purchase.\nWhich countries do you ship to?\nWe currently ship within India and to the UAE."
+      }
+    ]
+  },
+  {
+    "id": "B5",
+    "question": "How many Hauler X2 units were sold in Q3?",
+    "expected_answer": "38 Hauler X2 units were sold in Q3.",
+    "keywords": [
+      "38"
+    ],
+    "evidence": "We sold 38 Hauler X2 units this quarter",
+    "source_file": "q3_sales_review.pptx",
+    "source_chunks": [
+      {
+        "source": "q3_sales_review.pptx",
+        "text": "Q3 Highlights\nTotal revenue in Q3 2026 was 4.2 crore INR\nWe sold 38 Hauler X2 units this quarter\nOur biggest client was BlueCart Logistics\nCustomer satisfaction score reached 92 percent"
+      }
+    ]
+  },
+  {
+    "id": "B6",
+    "question": "Who was the biggest client in Q3?",
+    "expected_answer": "BlueCart Logistics was the biggest client.",
+    "keywords": [
+      "bluecart"
+    ],
+    "evidence": "Our biggest client was BlueCart Logistics",
+    "source_file": "q3_sales_review.pptx",
+    "source_chunks": [
+      {
+        "source": "q3_sales_review.pptx",
+        "text": "Q3 Highlights\nTotal revenue in Q3 2026 was 4.2 crore INR\nWe sold 38 Hauler X2 units this quarter\nOur biggest client was BlueCart Logistics\nCustomer satisfaction score reached 92 percent"
+      }
+    ]
+  },
+  {
+    "id": "B7",
+    "question": "How many unused leave days can be carried forward?",
+    "expected_answer": "Up to 10 unused days can be carried forward.",
+    "keywords": [
+      "10"
+    ],
+    "evidence": "Unused leave up to 10 days can be carried",
+    "source_file": "company_handbook.pdf",
+    "source_chunks": [
+      {
+        "source": "company_handbook.pdf",
+        "text": "Northwind Robotics - Employee Handbook\n1. About Us\nNorthwind Robotics was founded in 2018 in Coimbatore. We build warehouse automation robots.\nOur flagship product is the Hauler X2 autonomous forklift.\n2. Leave Policy\nEvery full-time employee gets 24 days of paid annual leave per year. Leave must be applied at\nleast 3 working days in advance through the HR portal. Unused leave up to 10 days can be carried\nforward to the next year.\n3. Remote Work\nEmployees may work remotely up to 2 days per week. Core collaboration hours are 11 AM to 4 PM\nIST."
+      }
+    ]
+  },
+  {
+    "id": "B8",
+    "question": "How long is the free trial?",
+    "expected_answer": "The free trial is 14 days.",
+    "keywords": [
+      "14"
+    ],
+    "evidence": "\"free_trial_days\": 14",
+    "source_file": "pricing_plans.json",
+    "source_chunks": [
+      {
+        "source": "pricing_plans.json",
+        "text": "{\n\"company\": \"Northwind Robotics\",\n\"api_version\": \"2.1\",\n\"pricing_plans\": [\n{\n\"name\": \"Starter\",\n\"robots_included\": 1,\n\"monthly_fee_inr\": 45000,\n\"support\": \"email\"\n},\n{\n\"name\": \"Business\",\n\"robots_included\": 5,\n\"monthly_fee_inr\": 180000,\n\"support\": \"priority phone\"\n},\n{\n\"name\": \"Enterprise\",\n\"robots_included\": 20,\n\"monthly_fee_inr\": 600000,\n\"support\": \"dedicated manager\"\n}\n],\n\"free_trial_days\": 14\n}"
+      }
+    ]
+  },
+  {
+    "id": "B9",
+    "question": "How big is the marketing budget for the Mini launch?",
+    "expected_answer": "The launch marketing budget is 25 lakh INR.",
+    "keywords": [
+      "25 lakh"
+    ],
+    "evidence": "Marketing budget for the launch is set at 25 lakh INR.",
+    "source_file": "meeting_notes.txt",
+    "source_chunks": [
+      {
+        "source": "meeting_notes.txt",
+        "text": "NORTHWIND ROBOTICS - MEETING NOTES\nDate: 14 October 2026\nAttendees: Anjali Rao, Vikram Shah, Priya Nair\nDecisions made:\n1. The Hauler X2 Mini will launch on 1 March 2027.\n2. The price of the Hauler X2 Mini will be 12 lakh INR.\n3. Marketing budget for the launch is set at 25 lakh INR.\n4. Vikram will lead the Hyderabad sales expansion.\nNext meeting: 28 October 2026."
+      }
+    ]
+  },
+  {
+    "id": "B10",
+    "question": "Where is the R&D lab located?",
+    "expected_answer": "The R&D lab is in Bangalore, Karnataka.",
+    "keywords": [
+      "bangalore"
+    ],
+    "evidence": "R&D lab: Bangalore, Karnataka (opened 2022)",
+    "source_file": "offices.htm",
+    "source_chunks": [
+      {
+        "source": "offices.htm",
+        "text": "Office Locations\nOur Offices\nHeadquarters: Coimbatore, Tamil Nadu (opened 2018)\nSales office: Mumbai, Maharashtra (opened 2021)\nR&D lab: Bangalore, Karnataka (opened 2022)\nThe Coimbatore headquarters has a staff of 140 people."
+      }
+    ]
+  },
+  {
+    "id": "B11",
+    "question": "When was the Mumbai sales office opened?",
+    "expected_answer": "The Mumbai sales office opened in 2021.",
+    "keywords": [
+      "2021"
+    ],
+    "evidence": "Sales office: Mumbai, Maharashtra (opened 2021)",
+    "source_file": "offices.htm",
+    "source_chunks": [
+      {
+        "source": "offices.htm",
+        "text": "Office Locations\nOur Offices\nHeadquarters: Coimbatore, Tamil Nadu (opened 2018)\nSales office: Mumbai, Maharashtra (opened 2021)\nR&D lab: Bangalore, Karnataka (opened 2022)\nThe Coimbatore headquarters has a staff of 140 people."
+      }
+    ]
+  },
+  {
+    "id": "B12",
+    "question": "Which department does Priya Nair work in?",
+    "expected_answer": "Priya Nair works in HR.",
+    "keywords": [
+      "hr"
+    ],
+    "evidence": "E-03,Priya Nair,HR,Coimbatore,2020",
+    "source_file": "employees.csv",
+    "source_chunks": [
+      {
+        "source": "employees.csv",
+        "text": "Emp ID,Name,Department,City,Join Year\nE-01,Anjali Rao,Engineering,Coimbatore,2019\nE-02,Vikram Shah,Sales,Mumbai,2021\nE-03,Priya Nair,HR,Coimbatore,2020\nE-04,Karan Mehta,Engineering,Bangalore,2022\nE-05,Sana Khan,Support,Hyderabad,2023"
+      }
+    ]
+  },
+  {
+    "id": "B13",
+    "question": "What will the Hauler X2 Mini cost?",
+    "expected_answer": "The Hauler X2 Mini will cost 12 lakh INR.",
+    "keywords": [
+      "12 lakh"
+    ],
+    "evidence": "The price of the Hauler X2 Mini will be 12 lakh INR.",
+    "source_file": "meeting_notes.txt",
+    "source_chunks": [
+      {
+        "source": "meeting_notes.txt",
+        "text": "NORTHWIND ROBOTICS - MEETING NOTES\nDate: 14 October 2026\nAttendees: Anjali Rao, Vikram Shah, Priya Nair\nDecisions made:\n1. The Hauler X2 Mini will launch on 1 March 2027.\n2. The price of the Hauler X2 Mini will be 12 lakh INR.\n3. Marketing budget for the launch is set at 25 lakh INR.\n4. Vikram will lead the Hyderabad sales expansion.\nNext meeting: 28 October 2026."
+      }
+    ]
+  },
+  {
+    "id": "B14",
+    "question": "How long should the first mapping run take?",
+    "expected_answer": "The first mapping run should take about 15 minutes.",
+    "keywords": [
+      "15 min"
+    ],
+    "evidence": "15 minutes",
+    "source_file": "setup_guide.md",
+    "source_chunks": [
+      {
+        "source": "setup_guide.md",
+        "text": "Hauler X2 - Setup Guide\nStep 1: Unboxing\nRemove the robot from the crate and check for the included charging dock and remote.\nStep 2: First Charge\nCharge the robot fully before first use. A full charge takes\n90 minutes\n.\nStep 3: Mapping the Warehouse\nDrive the robot manually once around the warehouse so it can build its first map.\nThis mapping run should take about\n15 minutes\n.\nStep 4: Go Autonomous\nPress the green\nAUTO\nbutton to start autonomous operation.\nTip: Keep the firmware updated. The current firmware version is\nv3.4.1\n."
+      }
+    ]
+  },
+  {
+    "id": "B15",
+    "question": "What was the customer satisfaction score?",
+    "expected_answer": "The customer satisfaction score was 92 percent.",
+    "keywords": [
+      "92"
+    ],
+    "evidence": "Customer satisfaction score reached 92 percent",
+    "source_file": "q3_sales_review.pptx",
+    "source_chunks": [
+      {
+        "source": "q3_sales_review.pptx",
+        "text": "Q3 Highlights\nTotal revenue in Q3 2026 was 4.2 crore INR\nWe sold 38 Hauler X2 units this quarter\nOur biggest client was BlueCart Logistics\nCustomer satisfaction score reached 92 percent"
+      }
+    ]
+  },
+  {
+    "id": "B16",
+    "question": "How many days do I have to ask for a full refund?",
+    "expected_answer": "Within 30 days of delivery.",
+    "keywords": [
+      "30"
+    ],
+    "evidence": "full refund within 30 days of delivery",
+    "source_file": "refund_policy.rtf",
+    "source_chunks": [
+      {
+        "source": "refund_policy.rtf",
+        "text": "Northwind Robotics - Refund Policy\nCustomers may request a full refund within 30 days of delivery. After 30 days, a restocking fee of 15 percent applies. Refunds are processed within 7 business days to the original payment method.\nCustom-built robots are non-refundable once assembly has started."
+      }
+    ]
+  },
+  {
+    "id": "B17",
+    "question": "What support tier does the Charging Dock have?",
+    "expected_answer": "The Charging Dock has the Basic support tier.",
+    "keywords": [
+      "basic"
+    ],
+    "evidence": "Charging Dock,12,Basic",
+    "source_file": "warranty_table.xls",
+    "source_chunks": [
+      {
+        "source": "warranty_table.xls",
+        "text": "Product,Warranty (months),Support Tier\nHauler X2,36,Premium\nHauler X2 Mini,24,Standard\nCharging Dock,12,Basic"
+      }
+    ]
+  },
+  {
+    "id": "B18",
+    "question": "Sana Khan city",
+    "expected_answer": "Sana Khan is in Hyderabad.",
+    "keywords": [
+      "hyderabad"
+    ],
+    "evidence": "E-05,Sana Khan,Support,Hyderabad,2023",
+    "source_file": "employees.csv",
+    "source_chunks": [
+      {
+        "source": "employees.csv",
+        "text": "Emp ID,Name,Department,City,Join Year\nE-01,Anjali Rao,Engineering,Coimbatore,2019\nE-02,Vikram Shah,Sales,Mumbai,2021\nE-03,Priya Nair,HR,Coimbatore,2020\nE-04,Karan Mehta,Engineering,Bangalore,2022\nE-05,Sana Khan,Support,Hyderabad,2023"
+      }
+    ]
+  },
+  {
+    "id": "B19",
+    "question": "firmware version",
+    "expected_answer": "The firmware version is v3.4.1.",
+    "keywords": [
+      "3.4.1"
+    ],
+    "evidence": "v3.4.1",
+    "source_file": "setup_guide.md",
+    "source_chunks": [
+      {
+        "source": "setup_guide.md",
+        "text": "Hauler X2 - Setup Guide\nStep 1: Unboxing\nRemove the robot from the crate and check for the included charging dock and remote.\nStep 2: First Charge\nCharge the robot fully before first use. A full charge takes\n90 minutes\n.\nStep 3: Mapping the Warehouse\nDrive the robot manually once around the warehouse so it can build its first map.\nThis mapping run should take about\n15 minutes\n.\nStep 4: Go Autonomous\nPress the green\nAUTO\nbutton to start autonomous operation.\nTip: Keep the firmware updated. The current firmware version is\nv3.4.1\n."
+      }
+    ]
+  },
+  {
+    "id": "B20",
+    "question": "Hauler X2 payload",
+    "expected_answer": "The Hauler X2 maximum payload is 1500 kg.",
+    "keywords": [
+      "1500|1,500"
+    ],
+    "evidence": "Maximum payload: 1500 kg",
+    "source_file": "hauler_x2_spec.docx",
+    "source_chunks": [
+      {
+        "source": "hauler_x2_spec.docx",
+        "text": "Hauler X2 - Product Specification\nOverview\nThe Hauler X2 is an autonomous electric forklift designed for indoor warehouses. It navigates using LiDAR and camera fusion.\nKey Specifications\nMaximum payload: 1500 kg\nBattery life: 8 hours on a single charge\nTop speed: 6 km/h\nCharging time: 90 minutes\nSafety\nThe Hauler X2 stops automatically when an obstacle is detected within 1.2 meters."
+      }
+    ]
+  },
+  {
+    "id": "B21",
+    "question": "tell me about vacation days",
+    "expected_answer": "Employees get 24 days of paid annual leave per year.",
+    "keywords": [
+      "24"
+    ],
+    "evidence": "24 days of paid annual leave",
+    "source_file": "company_handbook.pdf",
+    "source_chunks": [
+      {
+        "source": "company_handbook.pdf",
+        "text": "Northwind Robotics - Employee Handbook\n1. About Us\nNorthwind Robotics was founded in 2018 in Coimbatore. We build warehouse automation robots.\nOur flagship product is the Hauler X2 autonomous forklift.\n2. Leave Policy\nEvery full-time employee gets 24 days of paid annual leave per year. Leave must be applied at\nleast 3 working days in advance through the HR portal. Unused leave up to 10 days can be carried\nforward to the next year.\n3. Remote Work\nEmployees may work remotely up to 2 days per week. Core collaboration hours are 11 AM to 4 PM\nIST."
+      }
+    ]
+  },
+  {
+    "id": "B22",
+    "question": "How many robots does the Enterprise plan include?",
+    "expected_answer": "The Enterprise plan includes 20 robots.",
+    "keywords": [
+      "20"
+    ],
+    "evidence": "\"robots_included\": 20",
+    "source_file": "pricing_plans.json",
+    "source_chunks": [
+      {
+        "source": "pricing_plans.json",
+        "text": "{\n\"company\": \"Northwind Robotics\",\n\"api_version\": \"2.1\",\n\"pricing_plans\": [\n{\n\"name\": \"Starter\",\n\"robots_included\": 1,\n\"monthly_fee_inr\": 45000,\n\"support\": \"email\"\n},\n{\n\"name\": \"Business\",\n\"robots_included\": 5,\n\"monthly_fee_inr\": 180000,\n\"support\": \"priority phone\"\n},\n{\n\"name\": \"Enterprise\",\n\"robots_included\": 20,\n\"monthly_fee_inr\": 600000,\n\"support\": \"dedicated manager\"\n}\n],\n\"free_trial_days\": 14\n}"
+      }
+    ]
+  }
+]

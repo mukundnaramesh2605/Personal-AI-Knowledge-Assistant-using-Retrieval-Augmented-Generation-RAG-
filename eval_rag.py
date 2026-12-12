@@ -247,6 +247,43 @@ def run(k=DEFAULT_K, rerank_on=False, fetch_k=DEFAULT_FETCH_K, retrieval_only=Fa
     return {"meta": meta, "summary": summarize(items, k), "items": items}
 
 
+def run_unanswerable(k=DEFAULT_K, rerank_on=False, fetch_k=DEFAULT_FETCH_K, min_score=0.2,
+                     judge_model=DEFAULT_JUDGE_MODEL, docs_dir=g.DOCS_DIR):
+    """
+    Questions the documents cannot answer (8 near-domain, 6 far-domain, from the boundary set).
+    The system should decline. If it answers anyway, the judge scores how faithful that answer is,
+    which checks the judge as well: an invented answer should get a low faithfulness score.
+    """
+    with open(os.path.join(ROOT, "tests", "boundary_questions.json"), encoding="utf-8") as f:
+        questions = [q for q in json.load(f) if q["expect_refusal"]]
+    store, _, _ = g.build_store(docs_dir)
+    rag = RAGPipeline(store)
+    if rag.client is None:
+        raise SystemExit("GROQ_API_KEY is not set.")
+    from groq import Groq
+    judge_client = Groq(api_key=os.getenv("GROQ_API_KEY"), max_retries=0)
+    answer_pacer, judge_pacer = Pacer(), Pacer()
+    rows = []
+    for q in questions:
+        answer_pacer.wait(3000)
+        res = rag.answer(q["question"], k=k, min_score=min_score, rerank=rerank_on, fetch_k=fetch_k)
+        answer_pacer.record(res["metrics"]["total_tokens"] or 1)
+        guard = not res["grounded"]
+        declined = guard or (not res["error"] and g.looks_like_refusal(res["answer"]))
+        row = {"id": q["id"], "question": q["question"], "answer": res["answer"], "declined": bool(declined),
+               "guard_refused": guard, "llm_error": bool(res["error"]), "faithfulness_if_answered": None}
+        if not declined and not res["error"]:
+            scores = judge(judge_client, judge_model, judge_pacer, q["question"], res["hits"], res["answer"])
+            row["faithfulness_if_answered"] = scale(scores[0]) if scores else None
+        rows.append(row)
+        print(f"{'declined' if declined else 'ANSWERED':<9} {q['id']:<3} {q['question'][:60]}", flush=True)
+    summary = {"questions": len(rows),
+               "decline_rate": round(sum(r["declined"] for r in rows) / len(rows), 3),
+               "answered_anyway": [r["id"] for r in rows if not r["declined"]],
+               "llm_errors": sum(r["llm_error"] for r in rows)}
+    return {"summary": summary, "items": rows}
+
+
 def load_thresholds(path=THRESHOLDS):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -279,6 +316,7 @@ def main():
     p.add_argument("--k", type=int, default=DEFAULT_K)
     p.add_argument("--retrieval-only", action="store_true", help="skip the LLM and the judge")
     p.add_argument("--judge-model", default=DEFAULT_JUDGE_MODEL)
+    p.add_argument("--unanswerable", action="store_true", help="check the system declines questions the docs cannot answer")
     p.add_argument("--limit", type=int, help="only the first N questions (quick try)")
     p.add_argument("--out", help="output file (default reports/eval_baseline.json or eval_reranked.json)")
     p.add_argument("--compare", nargs=2, metavar=("BEFORE", "AFTER"), help="print a before/after table and exit")
@@ -290,6 +328,15 @@ def main():
             with open(path, encoding="utf-8") as f:
                 loaded.append(json.load(f))
         print_comparison(*loaded)
+        return
+
+    if args.unanswerable:
+        rep = run_unanswerable(k=args.k, rerank_on=args.rerank, fetch_k=args.fetch_k, judge_model=args.judge_model)
+        print(rep["summary"])
+        out = args.out or os.path.join(ROOT, "reports", "eval_unanswerable.json")
+        with open(out, "w", encoding="utf-8") as f:
+            json.dump(rep, f, indent=2, ensure_ascii=False)
+        print("Saved:", out)
         return
 
     report = run(k=args.k, rerank_on=args.rerank, fetch_k=args.fetch_k, retrieval_only=args.retrieval_only,

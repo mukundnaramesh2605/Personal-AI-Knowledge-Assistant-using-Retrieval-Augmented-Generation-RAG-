@@ -10,5 +10,6 @@
     "reranked": {"hit_rate_at_5": 0.93, "faithfulness": 0.90, "relevance": 0.85, "keyword_pass": 0.85,
                  "latency_p95_s": 8.0, "max_llm_errors": 0, "max_judge_errors": 2}
   },
+  "unanswerable": {"decline_rate": 1.0},
   "regression_tolerance": 0.03
 }

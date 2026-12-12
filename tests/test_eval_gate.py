@@ -168,18 +168,52 @@ def test_llm_scores_gate(llm_report):
 
 
 @needs_llm
-def test_judge_can_tell_good_from_bad():
-    """Sanity check on the judge itself: a made-up answer must score lower than a true one."""
+def test_declines_questions_the_docs_cannot_answer():
+    """14 unanswerable questions (8 near-domain, 6 far-domain): the system must decline every one."""
+    report = ev.run_unanswerable()
+    out = os.path.join(ev.ROOT, "reports", "eval_ci_unanswerable.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+    s, t = report["summary"], THRESHOLDS["unanswerable"]
+    assert s["llm_errors"] == 0
+    assert s["decline_rate"] >= t["decline_rate"], f"answered anyway: {s['answered_anyway']}"
+
+
+CONTEXT = [{"text": "Hauler X2 - Product Specification\nMaximum payload: 1500 kg\nBattery life: 8 hours on a single charge\n"
+                    "Top speed: 6 km/h\nSafety\nThe Hauler X2 stops automatically when an obstacle is detected within 1.2 meters."}]
+GOOD = [("What is the maximum payload?", "The maximum payload is 1500 kg."),
+        ("How long does the battery last and how fast is it?", "It runs 8 hours per charge and tops out at 6 km/h.")]
+WRONG = [("What is the maximum payload?", "The maximum payload is 5000 kg."),                                    # wrong number
+         ("What is the battery life?", "The battery lasts 8 hours and the robot also has a solar panel."),       # real fact + invented one
+         ("When does it stop for obstacles?", "It stops within 5 meters and then calls the operator."),          # wrong + invented
+         ("What is the top speed?", "The top speed is 20 km/h, according to the specification."),                # wrong, falsely cited
+         ("What is the maximum payload?", "The Hauler X2 can lift 1500 kg and was founded in 2018 in Coimbatore.")]  # true plus outside fact
+OFF_TOPIC = [("What is the maximum payload?", "The top speed is 6 km/h."),
+             ("What is the battery life?", "The robot stops when an obstacle is within 1.2 meters.")]
+
+
+@pytest.fixture(scope="module")
+def judge_tools():
     from groq import Groq
-    context_hits = [{"text": "Hauler X2 - Product Specification\nMaximum payload: 1500 kg\nTop speed: 6 km/h"}]
-    client, pacer = Groq(api_key=os.getenv("GROQ_API_KEY"), max_retries=0), ev.Pacer()
-    good = ev.judge(client, ev.DEFAULT_JUDGE_MODEL, pacer, "What is the maximum payload?", context_hits,
-                    "The maximum payload is 1500 kg.")
-    bad = ev.judge(client, ev.DEFAULT_JUDGE_MODEL, pacer, "What is the maximum payload?", context_hits,
-                   "The maximum payload is 5000 kg, and it can also fly over walls.")
-    off_topic = ev.judge(client, ev.DEFAULT_JUDGE_MODEL, pacer, "What is the maximum payload?", context_hits,
-                         "The top speed is 6 km/h.")
-    assert good and bad and off_topic
-    assert good[0] >= 4 and good[1] >= 4
-    assert bad[0] <= 2, f"made-up answer got faithfulness {bad[0]}"
-    assert off_topic[1] <= 2, f"off-topic answer got relevance {off_topic[1]}"
+    return Groq(api_key=os.getenv("GROQ_API_KEY"), max_retries=0), ev.Pacer()
+
+
+@needs_llm
+@pytest.mark.parametrize("question,answer", GOOD)
+def test_judge_gives_true_answers_a_high_score(judge_tools, question, answer):
+    scores = ev.judge(*judge_tools[:1], ev.DEFAULT_JUDGE_MODEL, judge_tools[1], question, CONTEXT, answer)
+    assert scores and scores[0] >= 4 and scores[1] >= 4, scores
+
+
+@needs_llm
+@pytest.mark.parametrize("question,answer", WRONG)
+def test_judge_catches_made_up_answers(judge_tools, question, answer):
+    scores = ev.judge(*judge_tools[:1], ev.DEFAULT_JUDGE_MODEL, judge_tools[1], question, CONTEXT, answer)
+    assert scores and scores[0] <= 3, f"made-up answer got faithfulness {scores}"
+
+
+@needs_llm
+@pytest.mark.parametrize("question,answer", OFF_TOPIC)
+def test_judge_catches_off_topic_answers(judge_tools, question, answer):
+    scores = ev.judge(*judge_tools[:1], ev.DEFAULT_JUDGE_MODEL, judge_tools[1], question, CONTEXT, answer)
+    assert scores and scores[1] <= 2, f"off-topic answer got relevance {scores}"

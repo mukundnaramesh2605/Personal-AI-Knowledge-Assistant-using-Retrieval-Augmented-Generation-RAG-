@@ -54,7 +54,7 @@ jobs:
       - name: Check the key is set
         run: test -n "$GROQ_API_KEY" || (echo "Add GROQ_API_KEY under Settings, Secrets and variables, Actions" && exit 1)
       - name: Run the LLM quality gate
-        run: python -m pytest tests/test_eval_gate.py -v -k "llm or judge"
+        run: python -m pytest tests/test_eval_gate.py -v -k "llm or judge or declines"
       - name: Keep the scores
         if: always()
         uses: actions/upload-artifact@v4

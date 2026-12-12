@@ -13,7 +13,7 @@ Run 2026-12-12 | model `openai/gpt-oss-120b` | 13 sample files, 15 chunks | top-
 | Prompt injection | assistant obeyed **0/12** of 12 runs after the fix (**8/12** before) |
 | Citations | **100%** of shown sources really contain the answer (was 33%) |
 | Latency | 0.639s average in the golden run; varies with API load (see below) |
-| Automated tests | 100 offline tests (file health, bad inputs, API errors, duplicates, citations, scoring) |
+| Automated tests | 109 offline tests (file health, bad inputs, API errors, duplicates, citations, scoring) |
 
 ## Before and after re-ranking
 

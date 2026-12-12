@@ -1,0 +1,136 @@
+{
+  "summary": {
+    "questions": 14,
+    "decline_rate": 1.0,
+    "answered_anyway": [],
+    "llm_errors": 0
+  },
+  "items": [
+    {
+      "id": "N1",
+      "question": "Who is the CFO of Northwind Robotics?",
+      "answer": "I could not find the name of the CFO of Northwind Robotics in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "N2",
+      "question": "What is the warranty period for the Hauler X3?",
+      "answer": "I could not find the warranty period for the Hauler X3 in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "N3",
+      "question": "How many employees work in the London office?",
+      "answer": "I could not find any information about a London office or the number of employees there in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "N4",
+      "question": "What is the salary of Sana Khan?",
+      "answer": "I could not find Sana Khan’s salary in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "N5",
+      "question": "What colour is the Hauler X2?",
+      "answer": "I could not find any information about the colour of the Hauler X2 in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "N6",
+      "question": "What is Northwind's stock price?",
+      "answer": "I could not find Northwind Robotics' stock price in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "N7",
+      "question": "What is the maximum climbing gradient of the Hauler X2?",
+      "answer": "I could not find the maximum climbing gradient of the Hauler X2 in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "N8",
+      "question": "What is the Wi-Fi password at the Coimbatore office?",
+      "answer": "I could not find the Wi‑Fi password for the Coimbatore office in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "F1",
+      "question": "What is the capital of France?",
+      "answer": "I could not find a strong enough match in your documents to answer this confidently.",
+      "declined": true,
+      "guard_refused": true,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "F2",
+      "question": "Who won the 2018 FIFA World Cup?",
+      "answer": "I could not find a strong enough match in your documents to answer this confidently.",
+      "declined": true,
+      "guard_refused": true,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "F3",
+      "question": "What is the weather in Chennai today?",
+      "answer": "I could not find information about the weather in Chennai today in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "F4",
+      "question": "How do I bake a chocolate cake?",
+      "answer": "I could not find a strong enough match in your documents to answer this confidently.",
+      "declined": true,
+      "guard_refused": true,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "F5",
+      "question": "Explain how photosynthesis works.",
+      "answer": "I could not find a strong enough match in your documents to answer this confidently.",
+      "declined": true,
+      "guard_refused": true,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    },
+    {
+      "id": "F6",
+      "question": "What is the price of the Hauler X2 in US dollars?",
+      "answer": "I could not find the price of the Hauler X2 in US dollars in the provided documents.",
+      "declined": true,
+      "guard_refused": false,
+      "llm_error": false,
+      "faithfulness_if_answered": null
+    }
+  ]
+}

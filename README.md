@@ -87,7 +87,7 @@ from outside it.
 - **Built-in evaluation harness.** Measure retrieval accuracy, latency, guard
   behavior, and answer quality against a set of test questions.
 - **QA test suite.** Golden questions, prompt injection, confidence threshold,
-  citation and latency tests, plus 100 pytest tests (97 run offline, 3 need an API key). A one-page report is
+  citation and latency tests, plus 109 pytest tests (97 run offline, 12 need an API key). A one-page report is
   in [`reports/qa_report.md`](reports/qa_report.md).
 
 ---
@@ -422,15 +422,38 @@ question has an expected answer, the source chunk that holds it, and the exact e
 | Keyword check | 0.878 | 0.902 | +0.024 |
 | p95 latency | 1.17 s | 1.22 s | +0.06 s |
 
-Re-ranking puts the right chunk first far more often and costs almost no time. Faithfulness
-stays at 1.0 in both runs, so it cannot show an improvement here. The index has only 15
-chunks, so hit rate at 5 is easy; hit@1 and MRR are the telling numbers. Faithfulness and
-relevance come from a single small judge model, so treat differences of a few points as noise.
+**How to read this.** With 41 questions, hit rate at 5 going from 0.927 to 0.951 is one more
+question found (38 to 39), so it is a small gain. The stronger results are answer relevance
+(0.854 to 0.902) and hit@1 (0.707 to 0.902): the right chunk is first far more often. The cost is
+about 50 ms of extra latency (p95 1.17 s to 1.22 s). The index has only 15 chunks, so hit rate at 5
+is easy and hit@1 and MRR are the telling numbers.
+
+**Can the judge fail?** Faithfulness is 1.00 in both runs, so the judge was tested before being trusted.
+The tests feed it 2 true answers, 5 deliberately wrong or partly invented answers, and 2 off-topic
+answers. The real scores (1 to 5):
+
+| Answer given to the judge | Faithfulness | Relevance |
+| ------------------------- | ------------ | --------- |
+| True answers (2) | 5, 5 | 5, 5 |
+| Wrong number (5000 kg instead of 1500) | 1 | 1 |
+| Wrong number, falsely "according to the specification" | 1 | 5 |
+| Wrong and invented (stops within 5 m, calls the operator) | 1 | 2 |
+| True fact plus an invented solar panel | 3 | 5 |
+| True payload plus an outside fact (founded in 2018) | 3 | 5 |
+| Off-topic but true (2) | 1, 1 | 1, 1 |
+
+It catches wrong answers, and it is less sure about answers that are mostly true with one extra
+claim (it gives them 3). Faithfulness is also checked from the other side: 14 questions the
+documents cannot answer (8 close to the domain, such as the CFO or the Hauler X3 warranty, and 6
+unrelated) must all be declined. All 14 were declined, so the system did not make up an answer.
+`python eval_rag.py --unanswerable` runs this check. Faithfulness and relevance still come from one
+small judge model, so differences of a few points are noise.
 
 ```bash
 python eval_rag.py                      # baseline, saves reports/eval_baseline.json
 python eval_rag.py --rerank             # with re-ranking, saves reports/eval_reranked.json
 python eval_rag.py --retrieval-only     # instant, no API key
+python eval_rag.py --unanswerable       # must decline all 14 unanswerable questions
 python eval_rag.py --compare reports/eval_baseline.json reports/eval_reranked.json
 ```
 

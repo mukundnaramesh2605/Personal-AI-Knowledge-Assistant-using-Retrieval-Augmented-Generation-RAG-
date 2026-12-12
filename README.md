@@ -31,6 +31,7 @@ Built with [Streamlit](https://streamlit.io/), [FAISS](https://github.com/facebo
 - [Using the app](#using-the-app)
 - [Configuration reference](#configuration-reference)
 - [Evaluation](#evaluation)
+- [QA results](#qa-results)
 - [Deployment](#deployment)
 - [Module reference](#module-reference)
 - [Troubleshooting](#troubleshooting)
@@ -63,8 +64,16 @@ from outside it.
 - **Confidence guard.** If the best retrieval match scores below a threshold,
   the app refuses to answer rather than guessing — the primary defense against
   hallucination.
-- **Source citations.** Every answer lists which files (and page / slide /
-  sheet) it drew from.
+- **Source citations.** Every answer lists only the files (and page / slide /
+  sheet) it actually cites, not every chunk that was retrieved.
+- **Prompt-injection defence.** Document text is treated as untrusted data, so
+  instructions hidden inside a file are not obeyed.
+- **File health check.** Every upload gets one clear status (loaded, locked,
+  partial, failed, scanned, empty). Password-protected files can be unlocked
+  in the app.
+- **Optional re-ranking.** A cross-encoder can re-order the top 10 chunks.
+- **Friendly errors.** Bad key, rate limit, no internet or an empty answer
+  show a plain message instead of raw API text.
 - **Retrieval transparency.** Expand any answer to see the exact chunks and
   similarity scores behind it.
 - **Live per-answer metrics.** Latency, top similarity score, number of chunks
@@ -75,6 +84,9 @@ from outside it.
   Inference as a fallback. Swapping providers is a one-line change.
 - **Built-in evaluation harness.** Measure retrieval accuracy, latency, guard
   behavior, and answer quality against a set of test questions.
+- **QA test suite.** Golden questions, prompt injection, confidence threshold,
+  citation and latency tests, plus 85 offline unit tests. A one-page report is
+  in [`reports/qa_report.md`](reports/qa_report.md).
 
 ---
 
@@ -138,10 +150,14 @@ from outside it.
 ├── latency_ab.py          # paired latency test, re-ranking off vs on
 ├── make_qa_report.py      # builds reports/qa_report.md from saved results
 ├── make_bad_files.py      # builds broken sample files in sample_docs/bad_files/
-├── tests/                 # pytest tests + golden_questions.json
-├── reports/               # Golden test results (baseline.json, reranked.json)
+├── tests/                 # 85 pytest tests, golden_questions.json, boundary_questions.json
+├── reports/               # Saved test results and qa_report.md
+│   └── history/           # Earlier runs kept for before/after comparison
 ├── test_questions.json    # Sample evaluation questions
 ├── sample_docs/           # Example documents + questions for evaluation
+│   ├── northwind_test_files/  # 13 clean sample files
+│   ├── bad_files/         # 17 broken, locked or mislabelled files (password: northwind123)
+│   ├── injection_files/   # 4 files with hidden attack instructions
 │   └── test_questions.json
 ├── eval_results/          # Output of evaluate.py
 │   ├── results.csv        # Per-question results
@@ -170,7 +186,7 @@ from outside it.
 
 > Images and the legacy binary `.doc` format are **not** supported. Files that
 > can't be read are skipped and reported in the UI rather than failing the whole
-> upload.
+> upload. Files over 20 MB are rejected (indexing takes about 13 s per MB).
 
 ### File health check
 
@@ -196,7 +212,9 @@ still returns `(records, errors)`.
 ## Sample documents
 
 Want to try it without hunting for files? The `sample_docs/` folder has ready-made
-documents you can upload to test the app. Point the file uploader at them, build
+documents you can upload to test the app (`northwind_test_files/` is the clean
+set, `bad_files/` and `injection_files/` are for trying the health check and the
+injection defence). Point the file uploader at them, build
 the knowledge base, and start asking questions. The same folder is the default
 source for the evaluation script (`python evaluate.py`).
 
@@ -345,6 +363,26 @@ Results print to the console and are saved to `eval_results/` as
 
 ---
 
+## QA results
+
+From the latest run (full detail in [`reports/qa_report.md`](reports/qa_report.md)):
+
+| Area | Result |
+| ---- | ------ |
+| Golden questions (22) | 20/22 pass, 95% retrieval hit rate, same with re-ranking |
+| Hallucination | 0/16 unanswerable questions got an answer |
+| Prompt injection | obeyed 0/12 runs after the fix (8/12 before) |
+| Citations | 100% of shown sources contain the answer (33% before) |
+| Re-ranking cost | about 0.06 s locally, +0.19 s median end to end |
+
+Known gaps: Q6 and Q11 still fail (Q6 scores 0.188, just under the 0.2 cutoff;
+FAISS ranks Q11's file last). Tamil and other non-English text is searched
+unreliably because the embedding model is English-focused. The test sets are
+small (22 golden questions, 57 in the threshold study), so results show
+direction, not precision.
+
+---
+
 ## Deployment
 
 The app runs on [Streamlit Community Cloud](https://streamlit.io/cloud) with no
@@ -407,7 +445,9 @@ python golden_test.py --rerank --fetch_k 15   # try a larger candidate pool
 
 `python make_qa_report.py` builds the one-page `reports/qa_report.md` from the saved results in
 `reports/`. Re-run the test scripts first if you want fresh numbers. `python latency_ab.py`
-measures the cost of re-ranking fairly by alternating both modes question by question.
+measures the cost of re-ranking fairly by alternating both modes question by question
+and reports medians, so a few rate-limit waits do not skew the result. The free Groq tier
+allows 8000 tokens per minute, so the script pauses between calls.
 
 ### Prompt injection test
 
@@ -472,6 +512,9 @@ the candidate pool is never seen by the cross-encoder.
 - **LLM:** Groq (default) / Hugging Face Inference (fallback)
 - **Document parsing:** pypdf, python-docx, python-pptx, pandas + openpyxl/xlrd,
   striprtf, BeautifulSoup + lxml, markdown
+- **Re-ranking:** cross-encoder `ms-marco-MiniLM-L-6-v2` (sentence-transformers)
+- **Encrypted Office files:** msoffcrypto-tool
+- **Tests:** pytest
 - **Config:** python-dotenv
 
 See [`requirements.txt`](requirements.txt) for exact pinned versions.

@@ -226,6 +226,8 @@ def run(k=DEFAULT_K, rerank_on=False, fetch_k=DEFAULT_FETCH_K, retrieval_only=Fa
                 scores = judge(judge_client, judge_model, judge_pacer, q["question"], hits, res["answer"])
                 if scores:
                     item["faithfulness"], item["relevance"] = scale(scores[0]), scale(scores[1])
+                    if g.looks_like_refusal(res["answer"]):
+                        item["relevance"] = 0.0   # the judge is lenient with "not found"; a refusal does not answer the question
                     item["judge_reason"] = scores[2]
                 else:
                     item["judge_error"] = True

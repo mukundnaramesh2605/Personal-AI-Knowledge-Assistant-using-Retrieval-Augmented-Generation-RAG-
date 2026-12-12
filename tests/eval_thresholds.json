@@ -1,0 +1,14 @@
+{
+  "_note": "Minimum scores the build must keep. Set a little below the measured run (see reports/eval_baseline.json and eval_reranked.json) to allow for model variance. Raise them when quality improves.",
+  "retrieval": {
+    "baseline": {"hit_rate_at_5": 0.90, "mrr": 0.78},
+    "reranked": {"hit_rate_at_5": 0.93, "mrr": 0.89}
+  },
+  "llm": {
+    "baseline": {"hit_rate_at_5": 0.90, "faithfulness": 0.90, "relevance": 0.80, "keyword_pass": 0.83,
+                 "latency_p95_s": 6.0, "max_llm_errors": 0, "max_judge_errors": 2},
+    "reranked": {"hit_rate_at_5": 0.93, "faithfulness": 0.90, "relevance": 0.85, "keyword_pass": 0.85,
+                 "latency_p95_s": 8.0, "max_llm_errors": 0, "max_judge_errors": 2}
+  },
+  "regression_tolerance": 0.03
+}

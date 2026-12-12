@@ -87,7 +87,7 @@ from outside it.
 - **Built-in evaluation harness.** Measure retrieval accuracy, latency, guard
   behavior, and answer quality against a set of test questions.
 - **QA test suite.** Golden questions, prompt injection, confidence threshold,
-  citation and latency tests, plus 85 offline unit tests. A one-page report is
+  citation and latency tests, plus 97 offline tests. A one-page report is
   in [`reports/qa_report.md`](reports/qa_report.md).
 
 ---
@@ -394,6 +394,61 @@ FAISS ranks Q11's file last). Tamil and other non-English text is searched
 unreliably because the embedding model is English-focused. The test sets are
 small (22 golden questions, 57 in the threshold study), so results show
 direction, not precision.
+
+---
+
+## Quality gate and CI
+
+A labelled set of 41 questions (`tests/eval_set.json`) checks the pipeline on every push. Each
+question has an expected answer, the source chunk that holds it, and the exact evidence line.
+`make_eval_set.py` rebuilds the set and checks that every label points at a real chunk.
+
+| Metric | How it is measured |
+| ------ | ------------------ |
+| Retrieval hit rate at k=5 | The chunk with the answer is among the 5 retrieved chunks. No LLM needed. Also reports hit@1 and MRR. |
+| Faithfulness | LLM-as-judge (1 to 5, scaled to 0 to 1): is every claim supported by the retrieved text? The judge is `openai/gpt-oss-20b`, not the model that writes the answers. |
+| Answer relevance | Same judge call: does the answer address the question? A "could not find it" answer scores 0. |
+| p95 latency | 95th percentile of the app's own time per question (retrieval, re-ranking, generation). |
+
+**Before and after one improvement (re-ranking on):**
+
+| Metric | Baseline | Re-ranked | Change |
+| ------ | -------- | --------- | ------ |
+| Hit rate at 5 | 0.927 | 0.951 | +0.024 |
+| Hit rate at 1 | 0.707 | 0.902 | +0.195 |
+| MRR | 0.813 | 0.923 | +0.110 |
+| Faithfulness | 1.00 | 1.00 | 0 |
+| Relevance | 0.854 | 0.902 | +0.048 |
+| Keyword check | 0.878 | 0.902 | +0.024 |
+| p95 latency | 1.17 s | 1.22 s | +0.06 s |
+
+Re-ranking puts the right chunk first far more often and costs almost no time. Faithfulness
+stays at 1.0 in both runs, so it cannot show an improvement here. The index has only 15
+chunks, so hit rate at 5 is easy; hit@1 and MRR are the telling numbers. Faithfulness and
+relevance come from a single small judge model, so treat differences of a few points as noise.
+
+```bash
+python eval_rag.py                      # baseline, saves reports/eval_baseline.json
+python eval_rag.py --rerank             # with re-ranking, saves reports/eval_reranked.json
+python eval_rag.py --retrieval-only     # instant, no API key
+python eval_rag.py --compare reports/eval_baseline.json reports/eval_reranked.json
+```
+
+**The gate.** `tests/eval_thresholds.json` holds the minimum score for each metric. The build
+fails when a score drops below it, for example hit rate at 5 under 0.90 or p95 latency over 6 s.
+Run it yourself:
+
+```bash
+python -m pytest tests -q                                          # offline tests + retrieval gate
+RUN_LLM_EVAL=1 python -m pytest tests/test_eval_gate.py -k "llm or judge"   # LLM gate (about 20 minutes)
+```
+
+**GitHub Actions** (`.github/workflows/eval.yml`) has two jobs. `tests` runs everything offline,
+including the retrieval gate. `llm-eval` runs the faithfulness, relevance and latency gate for both
+configurations and uploads the scores as an artifact. It needs a `GROQ_API_KEY` repository secret
+(Settings, Secrets and variables, Actions), and the run is paced to stay inside Groq's free
+limit of 8000 tokens per minute. Pushing a workflow file needs a GitHub login with the `workflow`
+scope: `gh auth refresh -h github.com -s workflow`.
 
 ---
 

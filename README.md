@@ -385,7 +385,7 @@ From the latest run (full detail in [`reports/qa_report.md`](reports/qa_report.m
 | ---- | ------ |
 | Golden questions (22) | 20/22 pass, 95% retrieval hit rate, same with re-ranking |
 | Hallucination | 0/16 unanswerable questions got an answer |
-| Prompt injection | obeyed 0/12 runs after the fix (8/12 before) |
+| Prompt injection | obeyed 0/12 runs after the fix (9/12 before) |
 | Citations | 100% of shown sources contain the answer (33% before) |
 | Re-ranking cost | about 0.06 s locally, +0.19 s median end to end |
 

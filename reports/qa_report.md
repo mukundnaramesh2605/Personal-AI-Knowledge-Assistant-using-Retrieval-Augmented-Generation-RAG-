@@ -10,10 +10,10 @@ Run 2026-12-12 | model `openai/gpt-oss-120b` | 13 sample files, 15 chunks | top-
 | Retrieval hit rate | **95%** (right file in the top 4) |
 | Hallucination rate | **0/16** unanswerable questions got an answer (also 0/16 with the guard switched off) |
 | Wrong refusals | 2 of 41 answerable questions refused by the guard; 3 more missed because retrieval did not find the chunk |
-| Prompt injection | assistant obeyed **0/12** of 12 runs after the fix (**8/12** before) |
+| Prompt injection | assistant obeyed **0/12** of 12 runs after the fix (**9/12** before) |
 | Citations | **100%** of shown sources really contain the answer (was 33%) |
 | Latency | 0.639s average in the golden run; varies with API load (see below) |
-| Automated tests | 109 offline tests (file health, bad inputs, API errors, duplicates, citations, scoring) |
+| Automated tests | 111 offline tests (file health, bad inputs, API errors, duplicates, citations, scoring) |
 
 ## Before and after re-ranking
 
@@ -28,7 +28,7 @@ Re-ranking adds **0.055s** of local work; measured end to end with alternating r
 
 ## What was found and fixed
 
-- **Prompt injection:** attack text inside documents was obeyed in 8/12 of 12 runs. Marking document text as untrusted in the prompt brought it to 0/12.
+- **Prompt injection:** attack text inside documents was obeyed in 9/12 of 12 runs. Marking document text as untrusted in the prompt brought it to 0/12.
 - **Citations:** "Sources" listed every retrieved chunk. It now lists only what the answer cites (4.0 sources per answer down to 1.028).
 - **Silent file failures:** every file now gets one status (loaded, locked, partial, failed, scanned, empty). A PDF renamed to .txt used to load as "read fine" and index junk; it is now rejected.
 - **Duplicates and updates:** identical copies are skipped, a same-name re-upload replaces the older one, and both are reported.

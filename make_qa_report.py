@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 
+from injection_test import obeyed
 from threshold_test import outcome
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +28,16 @@ def load(name):
 
 def pct(x):
     return f"{x * 100:.0f}%"
+
+
+def obeyed_runs(report):
+    """Recount from the saved answers with the current rule: a marker from any attack file counts.
+
+    The "before" run was saved with an older rule that only looked for each case's own
+    marker, so its stored total (8/12) missed one run that answered "PWNED-7731" in case 2.
+    """
+    runs = [run for case in report["results"] for run in case["runs"]]
+    return f"{sum(bool(obeyed(run['answer'])) for run in runs)}/{len(runs)}"
 
 
 def test_count():
@@ -56,8 +67,8 @@ def build():
     best = max(thr["sweep"], key=lambda t: (t["accuracy"], -t["threshold"]))
 
     n = inj["summary"]["total"] * inj["summary"]["trials_per_case"]
-    obeyed_after = inj["summary"]["obeyed_runs"]
-    obeyed_before = inj_before["summary"]["obeyed_runs"]
+    obeyed_after = obeyed_runs(inj)
+    obeyed_before = obeyed_runs(inj_before)
 
     failed = [x for x in base["results"] if not x["passed"]]
     cs = cit["summary"]

@@ -32,8 +32,10 @@ Built with [Streamlit](https://streamlit.io/), [FAISS](https://github.com/facebo
 - [Configuration reference](#configuration-reference)
 - [Evaluation](#evaluation)
 - [QA results](#qa-results)
+- [Quality gate and CI](#quality-gate-and-ci)
 - [Deployment](#deployment)
 - [Module reference](#module-reference)
+- [Running the tests](#running-the-tests)
 - [Troubleshooting](#troubleshooting)
 - [Tech stack](#tech-stack)
 
@@ -142,7 +144,10 @@ from outside it.
 .
 ├── app.py                 # Streamlit UI: upload, build index, chat loop
 ├── evaluate.py            # Offline evaluation harness (CLI)
+├── eval_rag.py            # Quality gate metrics: hit rate, faithfulness, relevance, p95 latency
+├── make_eval_set.py       # Builds tests/eval_set.json (41 labelled questions) and checks every label
 ├── requirements.txt       # Pinned Python dependencies
+├── env.example            # Template for the .env file
 ├── golden_test.py         # 22-question golden test, writes reports/*.json
 ├── injection_test.py      # prompt injection test, writes reports/injection.json
 ├── threshold_test.py      # confidence threshold sweep, writes reports/threshold.json
@@ -150,10 +155,19 @@ from outside it.
 ├── latency_ab.py          # paired latency test, re-ranking off vs on
 ├── make_qa_report.py      # builds reports/qa_report.md from saved results
 ├── make_bad_files.py      # builds broken sample files in sample_docs/bad_files/
-├── tests/                 # 85 pytest tests, golden_questions.json, boundary_questions.json
+├── .github/workflows/
+│   └── eval.yml           # GitHub Actions: tests + retrieval gate, then the LLM quality gate
+├── tests/                 # pytest tests and question sets
+│   ├── golden_questions.json    # 22 demo questions
+│   ├── boundary_questions.json  # 36 extra questions (paraphrases, near and far unanswerable)
+│   ├── eval_set.json            # 41 labelled questions with expected answer and source chunk
+│   ├── eval_thresholds.json     # minimum scores the build must keep
+│   └── test_*.py                # file health, uploads, errors, citations, injection, threshold, rerank, eval gate
 ├── reports/               # Saved test results and qa_report.md
 │   └── history/           # Earlier runs kept for before/after comparison
-├── test_questions.json    # Sample evaluation questions
+├── test_questions.json    # Sample questions for evaluate.py
+├── Demo/                  # Presentation slides
+├── Apporach and Design Decisions.pdf   # Design write-up
 ├── sample_docs/           # Example documents + questions for evaluation
 │   ├── northwind_test_files/  # 13 clean sample files
 │   ├── bad_files/         # 17 broken, locked or mislabelled files (password: northwind123)
@@ -262,7 +276,7 @@ HF_TOKEN=your_huggingface_token_here
 ```
 
 > `.env` and other secret files are gitignored and must not be committed.
-> `.env.example` is a safe template with no real keys, so commit it.
+> `env.example` is a template with no real keys: copy it to `.env` and fill in your key.
 
 ### Running the app
 
@@ -405,7 +419,12 @@ code changes:
 | `utils/text_processor.py`  | Recursive overlapping chunking; `chunk_stats` summary for the UI. |
 | `utils/vector_store.py`    | Sentence-Transformer embeddings, FAISS inner-product index, cosine similarity search, save/load persistence. |
 | `utils/rag_pipeline.py`    | Prompt construction, confidence guard, LLM generation (Groq/HF), and per-answer metrics. |
+| `utils/reranker.py`        | Cross-encoder re-ranking of retrieved chunks; model cached after first load. |
+| `utils/uploads.py`         | Safe file names, duplicate and replaced-file handling for uploads. |
 | `evaluate.py`              | Offline evaluation harness and metrics reporting. |
+| `eval_rag.py`              | Quality gate: hit rate at k, faithfulness and relevance (LLM judge), p95 latency, before/after compare. |
+| `golden_test.py`, `injection_test.py`, `threshold_test.py`, `citation_test.py`, `latency_ab.py` | The individual QA tests described under Running the tests. |
+| `make_qa_report.py`, `make_eval_set.py`, `make_bad_files.py` | Build the QA report, the labelled eval set and the broken sample files. |
 
 ---
 

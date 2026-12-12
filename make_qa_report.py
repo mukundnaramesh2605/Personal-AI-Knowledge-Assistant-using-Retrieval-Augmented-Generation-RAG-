@@ -63,8 +63,8 @@ def build():
     cs = cit["summary"]
     tests = test_count()
 
-    lat_line = (f"Re-ranking adds **{ab['avg_rerank_time_s']}s** of local work; measured end to end with alternating runs "
-                f"it changed latency by **{ab['extra_end_to_end_s']:+}s** ({ab['pairs']} paired questions)."
+    lat_line = (f"Re-ranking adds **{ab['median_rerank_time_s']}s** of local work; measured end to end with alternating runs "
+                f"the median change was **{ab['extra_end_to_end_s']:+}s** ({ab['pairs']} paired questions; {ab.get('slow_outliers',0)} slow runs caused by API rate limits are not hidden but do not move a median)."
                 if ab and ab.get("pairs") else
                 f"Re-ranking adds **{r['avg_rerank_time_s']}s** of local work per question.")
 

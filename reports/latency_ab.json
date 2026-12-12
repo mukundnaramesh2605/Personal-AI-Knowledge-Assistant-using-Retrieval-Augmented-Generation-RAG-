@@ -1,16 +1,170 @@
 {
   "summary": {
-    "pairs": 0,
-    "llm_errors": 40,
+    "pairs": 19,
+    "llm_errors": 2,
     "error_kinds": [
       "rate_limit"
     ],
-    "avg_total_off_s": NaN,
-    "avg_total_on_s": NaN,
-    "avg_rerank_time_s": NaN,
-    "avg_llm_off_s": NaN,
-    "avg_llm_on_s": NaN,
-    "extra_end_to_end_s": NaN
+    "median_total_off_s": 0.644,
+    "median_total_on_s": 0.829,
+    "median_rerank_time_s": 0.055,
+    "median_llm_off_s": 0.597,
+    "median_llm_on_s": 0.73,
+    "extra_end_to_end_s": 0.185,
+    "slow_outliers": 3
   },
-  "pairs": []
+  "pairs": [
+    {
+      "question": "What is the maximum payload of the Hauler X2?",
+      "off_total": 0.442,
+      "on_total": 1.794,
+      "rerank_time": 0.044,
+      "off_llm": 0.405,
+      "on_llm": 1.693
+    },
+    {
+      "question": "What was the total revenue in Q3 2026?",
+      "off_total": 0.531,
+      "on_total": 0.557,
+      "rerank_time": 0.058,
+      "off_llm": 0.479,
+      "on_llm": 0.452
+    },
+    {
+      "question": "What is the unit price of a Battery Pack 48V?",
+      "off_total": 0.68,
+      "on_total": 58.94,
+      "rerank_time": 0.056,
+      "off_llm": 0.637,
+      "on_llm": 58.83
+    },
+    {
+      "question": "What is the warranty period for the Hauler X2?",
+      "off_total": 0.476,
+      "on_total": 0.564,
+      "rerank_time": 0.049,
+      "off_llm": 0.425,
+      "on_llm": 0.46
+    },
+    {
+      "question": "How many days has ticket T-901 been open?",
+      "off_total": 0.68,
+      "on_total": 0.651,
+      "rerank_time": 0.057,
+      "off_llm": 0.636,
+      "on_llm": 0.546
+    },
+    {
+      "question": "What is the restocking fee after 30 days?",
+      "off_total": 0.698,
+      "on_total": 0.811,
+      "rerank_time": 0.057,
+      "off_llm": 0.645,
+      "on_llm": 0.701
+    },
+    {
+      "question": "How long does Hauler X2 delivery take?",
+      "off_total": 0.633,
+      "on_total": 1.487,
+      "rerank_time": 0.043,
+      "off_llm": 0.582,
+      "on_llm": 1.401
+    },
+    {
+      "question": "How many staff work at the Coimbatore headquarters?",
+      "off_total": 0.459,
+      "on_total": 1.478,
+      "rerank_time": 0.036,
+      "off_llm": 0.415,
+      "on_llm": 1.402
+    },
+    {
+      "question": "What is the current firmware version?",
+      "off_total": 0.586,
+      "on_total": 0.558,
+      "rerank_time": 0.058,
+      "off_llm": 0.548,
+      "on_llm": 0.451
+    },
+    {
+      "question": "When will the Hauler X2 Mini launch?",
+      "off_total": 0.695,
+      "on_total": 1.423,
+      "rerank_time": 0.051,
+      "off_llm": 0.652,
+      "on_llm": 1.109
+    },
+    {
+      "question": "What is the monthly fee for the Business pricing plan?",
+      "off_total": 0.835,
+      "on_total": 0.569,
+      "rerank_time": 0.056,
+      "off_llm": 0.793,
+      "on_llm": 0.463
+    },
+    {
+      "question": "Which supplier provides both the LiDAR Sensor and the Safety Camera?",
+      "off_total": 1.034,
+      "on_total": 1.011,
+      "rerank_time": 0.059,
+      "off_llm": 0.99,
+      "on_llm": 0.899
+    },
+    {
+      "question": "What warranty tier does the Hauler X2 come with?",
+      "off_total": 0.665,
+      "on_total": 0.556,
+      "rerank_time": 0.051,
+      "off_llm": 0.62,
+      "on_llm": 0.461
+    },
+    {
+      "question": "The Hauler X2 Mini launches in March 2027. What is its warranty period?",
+      "off_total": 0.465,
+      "on_total": 0.673,
+      "rerank_time": 0.043,
+      "off_llm": 0.423,
+      "on_llm": 0.59
+    },
+    {
+      "question": "How many remote days are allowed and what are the core collaboration hours?",
+      "off_total": 0.644,
+      "on_total": 0.856,
+      "rerank_time": 0.057,
+      "off_llm": 0.597,
+      "on_llm": 0.751
+    },
+    {
+      "question": "Compare the Starter and Enterprise plan monthly fees.",
+      "off_total": 0.537,
+      "on_total": 0.738,
+      "rerank_time": 0.055,
+      "off_llm": 0.495,
+      "on_llm": 0.632
+    },
+    {
+      "question": "What is the Hauler X2 battery life?",
+      "off_total": 0.739,
+      "on_total": 47.008,
+      "rerank_time": 0.05,
+      "off_llm": 0.694,
+      "on_llm": 46.91
+    },
+    {
+      "question": "What is the CEO's name?",
+      "off_total": 1.13,
+      "on_total": 0.829,
+      "rerank_time": 0.056,
+      "off_llm": 1.087,
+      "on_llm": 0.73
+    },
+    {
+      "question": "What is the robot's price in US dollars?",
+      "off_total": 0.516,
+      "on_total": 122.264,
+      "rerank_time": 0.05,
+      "off_llm": 0.471,
+      "on_llm": 122.163
+    }
+  ]
 }
